@@ -1,466 +1,323 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/>
-<meta name="apple-mobile-web-app-capable" content="yes"/>
-<meta name="theme-color" content="#0d1117"/>
-<title>Anik — Connect. Share. Inspire.</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/css/style.css?v=20"/>
-<script src="/socket.io/socket.io.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5.0,viewport-fit=cover">
+<meta name="theme-color" content="#1877f2">
+<title>Nexivos — Connect with Friends</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=100">
 </head>
 <body>
 
-<!-- ============ AUTH SCREEN ============ -->
+<!-- ═══ AUTH SCREEN ═══ -->
 <div id="authScreen" class="auth-screen">
-  <div class="auth-container"><!-- v13-marker -->
-    <div class="auth-brand">
-      <div class="auth-logo"><span>A</span></div>
-      <h1>Anik</h1>
-      <p class="auth-tagline">Connect. Share. Inspire.</p>
-    </div>
+<div class="auth-bg"><div class="bg-orb bg-orb-1"></div><div class="bg-orb bg-orb-2"></div><div class="bg-orb bg-orb-3"></div></div>
+<div class="auth-form-side"><div class="auth-card">
+<div class="mobile-brand"><div class="mobile-brand-logo"><i class="fa-solid fa-bolt"></i></div><h2>Nexivos</h2><p>Connect with friends worldwide</p></div>
 
-    <div class="auth-card">
-
-      <!-- ===== LOGIN STEP 1 ===== -->
-      <div id="loginStep1">
-        <div class="segmented">
-          <label class="seg active"><input type="radio" name="authtab" id="radioLogin" checked hidden/><span>Sign In</span></label>
-          <label class="seg"><input type="radio" name="authtab" id="radioSignup" hidden/><span>Sign Up</span></label>
-        </div>
-        <form id="loginForm" class="auth-form">
-          <label class="field"><i class="fa-solid fa-envelope"></i><input id="loginId" type="text" placeholder="Email or username" required/></label>
-          <label class="field"><i class="fa-solid fa-lock"></i><input id="loginPass" type="password" placeholder="Password" required/></label>
-          <button type="submit" class="btn-primary"><i class="fa-solid fa-arrow-right-to-bracket"></i><span>Sign In</span></button>
-        </form>
-      </div>
-
-      <!-- ===== LOGIN STEP 2 (OTP) ===== -->
-      <div id="loginStep2" style="display:none">
-        <div class="otp-head">
-          <div class="otp-icon"><i class="fa-solid fa-shield-halved"></i></div>
-          <h3>Two-step verification</h3>
-          <p>We sent a 6-digit code to<br/><b id="loginOtpEmail"></b></p>
-        </div>
-        <div class="otp-inputs" id="loginOtpInputs">
-          <input type="text" maxlength="1" inputmode="numeric" autocomplete="one-time-code"/>
-          <input type="text" maxlength="1" inputmode="numeric"/>
-          <input type="text" maxlength="1" inputmode="numeric"/>
-          <input type="text" maxlength="1" inputmode="numeric"/>
-          <input type="text" maxlength="1" inputmode="numeric"/>
-          <input type="text" maxlength="1" inputmode="numeric"/>
-        </div>
-        <button id="loginVerifyBtn" class="btn-primary"><i class="fa-solid fa-check"></i><span>Verify & Sign In</span></button>
-        <div class="otp-foot">
-          <button id="loginResendBtn" class="link-btn" disabled>Resend (<span id="loginResendTimer">30</span>s)</button>
-          <button id="loginBackBtn" class="link-btn">← Back</button>
-        </div>
-        <p id="loginMsg" class="auth-msg"></p>
-      </div>
-
-      <!-- ===== SIGNUP STEP 1 ===== -->
-      <div id="signupStep1" style="display:none">
-        <div class="segmented">
-          <button id="tabLogin2" class="seg" onclick="switchTab('login');return false;">Sign In</button>
-          <button id="tabRegister2" class="seg active" onclick="switchTab('signup');return false;">Sign Up</button>
-        </div>
-        <form id="registerForm" class="auth-form">
-          <label class="field"><i class="fa-solid fa-user"></i><input id="regName" type="text" placeholder="Full name" required/></label>
-          <label class="field"><i class="fa-solid fa-at"></i><input id="regUser" type="text" placeholder="Username" required/></label>
-          <label class="field"><i class="fa-solid fa-envelope"></i><input id="regEmail" type="email" placeholder="Email" required/></label>
-          <label class="field"><i class="fa-solid fa-lock"></i><input id="regPass" type="password" placeholder="Password (6+)" required/></label>
-          <button type="submit" class="btn-primary"><i class="fa-solid fa-paper-plane"></i><span>Send Verification Code</span></button>
-        </form>
-      </div>
-
-      <!-- ===== SIGNUP STEP 2 (OTP) ===== -->
-      <div id="signupStep2" style="display:none">
-        <div class="otp-head">
-          <div class="otp-icon"><i class="fa-solid fa-envelope-circle-check"></i></div>
-          <h3>Verify your email</h3>
-          <p>We sent a 6-digit code to<br/><b id="signupOtpEmail"></b></p>
-        </div>
-        <div class="otp-inputs" id="signupOtpInputs">
-          <input type="text" maxlength="1" inputmode="numeric" autocomplete="one-time-code"/>
-          <input type="text" maxlength="1" inputmode="numeric"/>
-          <input type="text" maxlength="1" inputmode="numeric"/>
-          <input type="text" maxlength="1" inputmode="numeric"/>
-          <input type="text" maxlength="1" inputmode="numeric"/>
-          <input type="text" maxlength="1" inputmode="numeric"/>
-        </div>
-        <button id="signupVerifyBtn" class="btn-primary"><i class="fa-solid fa-user-plus"></i><span>Verify & Create Account</span></button>
-        <div class="otp-foot">
-          <button id="signupResendBtn" class="link-btn" disabled>Resend (<span id="signupResendTimer">30</span>s)</button>
-          <button id="signupBackBtn" class="link-btn">← Back</button>
-        </div>
-        <p id="signupMsg" class="auth-msg"></p>
-      </div>
-
-      <p id="authMsg" class="auth-msg"></p>
-    </div>
-
-    <div class="auth-credit">
-      <span class="credit-badge"><i class="fa-solid fa-code"></i> Built with love</span>
-      <p>Made by <b>Mahedi Hasan Anik</b></p>
-    </div>
-  </div>
+<div class="auth-tabs">
+<button type="button" class="auth-tab active" data-tab="login"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+<button type="button" class="auth-tab" data-tab="register"><i class="fa-solid fa-user-plus"></i> Sign Up</button>
+<span class="auth-tab-slider"></span>
 </div>
 
-<!-- ============ MAIN APP ============ -->
-<div id="app" class="hidden">
-  <header class="topnav" id="topnav">
-    <div class="topnav-inner">
-      <div class="nav-left">
-        <button id="backBtn" class="nav-icon-btn hidden"><i class="fa-solid fa-chevron-left"></i></button>
-        <a href="#/" class="brand">
-          <div class="brand-mark"><span>A</span></div>
-          <div class="brand-text"><span class="brand-name">Anik</span><span class="brand-tag">social</span></div>
-        </a>
-      </div>
-      <div class="nav-center">
-        <div class="nav-search">
-          <i class="fa-solid fa-magnifying-glass search-icon"></i>
-          <input id="globalSearch" placeholder="Search Anik..." autocomplete="off"/>
-          <kbd class="search-kbd">/</kbd>
-          <div id="searchResults" class="search-pop hidden"></div>
-        </div>
-      </div>
-      <div class="nav-right">
-        <button class="nav-icon-btn nav-create" id="navCreateBtn" title="Create"><i class="fa-solid fa-plus"></i></button>
-        <button class="nav-icon-btn" id="notifBtn" title="Notifications"><i class="fa-regular fa-bell"></i><span id="notifBadge" class="nav-badge hidden">0</span></button>
-        <button class="nav-icon-btn" id="themeBtn" title="Theme"><i class="fa-regular fa-moon"></i></button>
-        <button id="meChip" class="avatar-btn" title="Profile"></button>
-      </div>
-      <div id="userMenu" class="user-menu hidden">
-        <div class="menu-header">
-          <div class="menu-header-name" id="menuName"></div>
-          <div class="menu-header-handle" id="menuHandle"></div>
-        </div>
-        <div class="menu-sep"></div>
-        <a href="#/profile"><i class="fa-solid fa-user"></i> My Profile</a>
-        <a href="#/saved"><i class="fa-regular fa-bookmark"></i> Saved Posts</a>
-        <a href="#/settings"><i class="fa-solid fa-gear"></i> Settings</a>
-        <div class="menu-sep"></div>
-        <a href="#" onclick="logout();return false;" class="danger"><i class="fa-solid fa-right-from-bracket"></i> Log Out</a>
-      </div>
-      <div id="notifPanel" class="notif-panel hidden">
-        <div class="notif-head"><b>Notifications</b><button id="closeNotif"><i class="fa-solid fa-xmark"></i></button></div>
-        <div id="notifList" class="notif-list"></div>
-      </div>
-    </div>
-  </header>
+<form id="loginForm" class="auth-form active-form" novalidate>
+<div class="form-heading"><h3>Welcome back!</h3><p>Log in to continue</p></div>
+<div class="form-field"><label>Email</label><div class="field-input-wrap"><i class="fa-solid fa-envelope field-icon"></i><input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email"></div></div>
+<div class="form-field"><label>Password</label><div class="field-input-wrap"><i class="fa-solid fa-lock field-icon"></i><input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password"><button type="button" class="password-toggle" data-target="loginPassword"><i class="fa-solid fa-eye"></i></button></div></div>
+<div class="form-row">
+<label class="checkbox-wrap"><input type="checkbox" id="rememberMe"><span class="checkbox-box"><i class="fa-solid fa-check"></i></span><span>Remember me</span></label>
+<button type="button" class="forgot-link" id="forgotPasswordBtn">Forgot password?</button>
+</div>
+<button type="submit" class="btn-auth-submit" id="loginBtn"><span class="btn-text">Log In</span><span class="btn-loader hidden"><i class="fa-solid fa-spinner fa-spin"></i></span><i class="fa-solid fa-arrow-right btn-icon"></i></button>
+<p class="error-msg" id="loginError"></p>
+<p class="auth-footer-text">New here? <a href="#" data-switch-to="register">Create account</a></p>
+</form>
 
-  <main id="mainArea" class="main-area"></main>
+<form id="registerForm" class="auth-form" novalidate>
+<div class="form-heading"><h3>Create your account</h3><p>Join Nexivos today</p></div>
+<div class="form-field"><label>Full name</label><div class="field-input-wrap"><i class="fa-solid fa-user field-icon"></i><input type="text" id="regName" placeholder="John Doe" autocomplete="name"></div></div>
+<div class="form-field"><label>Email</label><div class="field-input-wrap"><i class="fa-solid fa-envelope field-icon"></i><input type="email" id="regEmail" placeholder="you@example.com" autocomplete="email"></div></div>
+<div class="form-field"><label>Password</label><div class="field-input-wrap"><i class="fa-solid fa-lock field-icon"></i><input type="password" id="regPassword" placeholder="At least 6 characters" autocomplete="new-password"><button type="button" class="password-toggle" data-target="regPassword"><i class="fa-solid fa-eye"></i></button></div><div class="password-strength" id="passwordStrength"><div class="strength-bars"><span></span><span></span><span></span><span></span></div><span class="strength-label">Password strength</span></div></div>
+<label class="checkbox-wrap terms-wrap" for="agreeTerms"><input type="checkbox" id="agreeTerms"><span class="checkbox-box"><i class="fa-solid fa-check"></i></span><span>I agree to <a href="#">Terms</a> &amp; <a href="#">Privacy</a></span></label>
+<button type="submit" class="btn-auth-submit" id="registerBtn"><span class="btn-text">Create Account</span><span class="btn-loader hidden"><i class="fa-solid fa-spinner fa-spin"></i></span><i class="fa-solid fa-arrow-right btn-icon"></i></button>
+<p class="error-msg" id="regError"></p>
+<p class="auth-footer-text">Already have an account? <a href="#" data-switch-to="login">Log in</a></p>
+</form>
 
-  <nav class="bottomnav" id="bottomnav">
-    <a href="#/" class="bn" data-nav="home"><i class="fa-solid fa-house"></i><span>Home</span></a>
-    <a href="#/explore" class="bn" data-nav="explore"><i class="fa-regular fa-compass"></i><span>Explore</span></a>
-    <a href="#/create" class="bn bn-create" data-nav="create"><i class="fa-solid fa-plus"></i></a>
-    <a href="#/friends" class="bn" data-nav="friends"><i class="fa-solid fa-user-group"></i><span>Friends</span></a>
-    <a href="#/chat" class="bn" data-nav="chat"><i class="fa-regular fa-comment"></i><span>Chat</span><span id="chatBadge" class="nav-badge hidden">0</span></a>
-    <a href="#/profile" class="bn" data-nav="profile"><i class="fa-regular fa-user"></i><span>Profile</span></a>
-  </nav>
+<form id="signupVerifyForm" class="auth-form" novalidate>
+<div class="form-heading"><h3>Check your inbox</h3><p>Code sent to <strong id="signupVerifyEmail" style="color:var(--primary)">—</strong></p></div>
+<div class="form-field"><label>6-digit code</label><div class="field-input-wrap"><i class="fa-solid fa-shield-halved field-icon"></i><input type="text" id="signupCode" placeholder="000000" maxlength="6" inputmode="numeric" autocomplete="one-time-code"></div></div>
+<button type="submit" class="btn-auth-submit" id="signupVerifyBtn"><span class="btn-text">Verify &amp; Create Account</span><span class="btn-loader hidden"><i class="fa-solid fa-spinner fa-spin"></i></span><i class="fa-solid fa-circle-check btn-icon"></i></button>
+<p class="error-msg" id="signupVerifyError"></p>
+<div style="display:flex;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap">
+<button type="button" class="forgot-link" id="signupResendBtn">Resend code</button>
+<button type="button" class="forgot-link" id="signupBackBtn">← Change email</button>
+</div>
+</form>
+
+<form id="login2FAForm" class="auth-form" novalidate>
+<div class="form-heading"><h3>Two-step verification</h3><p>Code sent to <strong id="login2FAEmail" style="color:var(--primary)">—</strong></p></div>
+<div class="form-field"><label>Login code</label><div class="field-input-wrap"><i class="fa-solid fa-shield-halved field-icon"></i><input type="text" id="login2FACode" placeholder="000000" maxlength="6" inputmode="numeric" autocomplete="one-time-code"></div></div>
+<button type="submit" class="btn-auth-submit" id="login2FABtn"><span class="btn-text">Verify &amp; Log In</span><span class="btn-loader hidden"><i class="fa-solid fa-spinner fa-spin"></i></span><i class="fa-solid fa-arrow-right btn-icon"></i></button>
+<p class="error-msg" id="login2FAError"></p>
+<div style="display:flex;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap">
+<button type="button" class="forgot-link" id="login2FAResendBtn">Resend code</button>
+<button type="button" class="forgot-link" id="login2FABackBtn">← Back to login</button>
+</div>
+</form>
+
+</div></div></div>
+
+<!-- ═══ APP SCREEN ═══ -->
+<div id="appScreen" class="app-screen hidden">
+<header class="topbar"><div class="topbar-inner">
+<a href="#" class="logo-wrap" id="logoHome"><div class="logo-icon"><i class="fa-solid fa-bolt"></i></div><span class="logo-text">Nexivos</span></a>
+<div class="topbar-search"><div class="search-wrap"><div class="search-box"><i class="fa-solid fa-magnifying-glass search-icon"></i><input type="text" id="searchInput" placeholder="Search Nexivos..." autocomplete="off"><button type="button" class="search-clear hidden" id="searchClear"><i class="fa-solid fa-xmark"></i></button></div><div id="searchDropdown" class="search-dropdown hidden"><div id="searchDropdownContent" class="search-dropdown-content"></div></div></div></div>
+<div class="topbar-right">
+<button type="button" class="header-btn search-trigger" id="mobileSearchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+<button type="button" class="header-btn theme-trigger" id="darkModeToggle"><i class="fa-solid fa-moon"></i></button>
+<div class="header-action-wrap"><button type="button" class="header-btn" id="messagesBtn"><i class="fa-brands fa-facebook-messenger"></i><span class="header-badge hidden" id="msgBadge">0</span></button><div id="messagesDropdown" class="header-dropdown hidden"><div class="dropdown-header"><h3>Messages</h3><button type="button" class="dropdown-link" id="viewAllMessages">See all</button></div><div id="messagesDropdownList" class="dropdown-list"></div></div></div>
+<div class="header-action-wrap"><button type="button" class="header-btn" id="notificationBtn"><i class="fa-solid fa-bell"></i><span class="header-badge hidden" id="notifBadge">0</span></button><div id="notificationsDropdown" class="header-dropdown hidden"><div class="dropdown-header"><h3>Notifications</h3><button type="button" class="dropdown-link" id="markAllReadBtn">Mark all read</button></div><div id="notificationsList" class="dropdown-list"></div></div></div>
+<div class="header-action-wrap"><button type="button" class="header-avatar-btn" id="userMenuBtn"><div class="header-avatar" id="headerAvatar"><i class="fa-solid fa-user"></i></div><span class="header-online"></span></button>
+<div id="userMenuDropdown" class="header-dropdown user-menu-dropdown hidden">
+<div class="user-menu-header"><div class="user-menu-avatar" id="userMenuAvatar"><i class="fa-solid fa-user"></i></div><div class="user-menu-info"><h4 id="userMenuName">Loading...</h4><p id="userMenuEmail">—</p></div></div>
+<div class="user-menu-divider"></div>
+<button type="button" class="user-menu-item" id="menuViewProfile"><i class="fa-solid fa-user"></i> View Profile</button>
+<button type="button" class="user-menu-item" id="menuSavedPosts"><i class="fa-solid fa-bookmark"></i> Saved Posts</button>
+<button type="button" class="user-menu-item" id="menuSettings"><i class="fa-solid fa-gear"></i> Settings</button>
+<div class="user-menu-divider"></div>
+<button type="button" class="user-menu-item danger" id="menuLogout"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+</div></div>
+</div></div></header>
+
+<div class="main-container">
+<aside class="left-sidebar">
+<div class="sidebar-item" id="sidebarProfile"><div class="avatar-small" id="sidebarAvatar"><i class="fa-solid fa-user"></i></div><span id="sidebarName">My Profile</span></div>
+<div class="sidebar-item" id="sidebarFriends"><div class="sidebar-icon-wrapper"><i class="fa-solid fa-user-group"></i></div><span>Friends</span><span class="sidebar-count hidden" id="sidebarFriendsCount">0</span></div>
+<div class="sidebar-item" id="sidebarMessenger"><div class="sidebar-icon-wrapper"><i class="fa-brands fa-facebook-messenger"></i></div><span>Messenger</span></div>
+<div class="sidebar-item" id="sidebarSaved"><div class="sidebar-icon-wrapper"><i class="fa-solid fa-bookmark"></i></div><span>Saved Posts</span></div>
+</aside>
+
+<main class="feed-container">
+<div class="stories-container" id="storiesContainer"></div>
+<div class="create-post-card">
+<div class="create-post-top"><div class="avatar" id="myAvatarSmall"><i class="fa-solid fa-user"></i></div><textarea id="postText" placeholder="What's on your mind?"></textarea></div>
+<div class="create-post-bottom"><label for="postMedia" class="media-label"><i class="fa-solid fa-photo-film"></i> Photo/Video<input type="file" id="postMedia" accept="image/*,video/*" hidden></label><span id="mediaPreviewName" class="media-name"></span><button type="button" class="btn-post" id="createPostBtn"><i class="fa-solid fa-paper-plane"></i> Post</button></div>
+</div>
+<div class="feed-filter-tabs">
+<button type="button" class="feed-tab active" data-filter="all"><i class="fa-solid fa-globe"></i> All</button>
+<button type="button" class="feed-tab" data-filter="friends"><i class="fa-solid fa-user-group"></i> Friends</button>
+<button type="button" class="feed-tab" data-filter="mine"><i class="fa-solid fa-user"></i> My Posts</button>
+</div>
+<div id="feed" class="feed"></div>
+</main>
+
+<aside class="right-sidebar">
+<div class="sidebar-section"><h3><i class="fa-solid fa-user-plus"></i> Friend Requests</h3><div id="friendRequestsList"></div></div>
+<div class="sidebar-section"><h3><i class="fa-solid fa-users"></i> People You May Know</h3><div id="suggestionsList"></div></div>
+<div class="sidebar-section"><h3><i class="fa-solid fa-comments"></i> Contacts</h3><div id="contactsList"></div></div>
+</aside>
 </div>
 
-<!-- Hidden file input for story -->
-<input type="file" id="storyFileInput" accept="image/*,video/*" style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0;"/>
-
-<!-- Call overlay -->
-<div id="callOverlay" class="call-overlay hidden">
-  <video id="remoteVideo" class="remote-video" autoplay playsinline></video>
-  <video id="localVideo" class="local-video hidden" autoplay playsinline muted></video>
-  <div id="audioView" class="audio-view"><div class="call-av-wrap"><div id="callAvatar" class="call-avatar"></div><div class="pulse"></div><div class="pulse d1"></div><div class="pulse d2"></div></div></div>
-  <div class="call-info"><div id="callName" class="call-name">User</div><div id="callStatus" class="call-status">Calling...</div></div>
-  <div class="call-controls">
-    <button id="toggleMic" class="ctrl"><i class="fa-solid fa-microphone"></i></button>
-    <button id="endCallBtn" class="ctrl end"><i class="fa-solid fa-phone-slash"></i></button>
-    <button id="toggleCam" class="ctrl"><i class="fa-solid fa-video"></i></button>
-    <button id="switchCam" class="ctrl"><i class="fa-solid fa-camera-rotate"></i></button>
-  </div>
+<nav class="bottom-nav">
+<button type="button" class="bottom-nav-item active" data-target="home"><i class="fa-solid fa-house"></i><span>Home</span></button>
+<button type="button" class="bottom-nav-item" data-target="friends"><i class="fa-solid fa-user-group"></i><span>Friends</span></button>
+<button type="button" class="bottom-nav-item" data-target="create"><i class="fa-solid fa-circle-plus"></i><span>Create</span></button>
+<button type="button" class="bottom-nav-item" data-target="messenger"><i class="fa-brands fa-facebook-messenger"></i><span>Chat</span></button>
+<button type="button" class="bottom-nav-item" data-target="profile"><i class="fa-solid fa-user"></i><span>Profile</span></button>
+</nav>
 </div>
 
-<!-- Incoming call -->
-<div id="incomingCall" class="incoming hidden">
-  <div class="incoming-card">
-    <div id="incomingAvatar" class="inc-av"></div>
-    <h3 id="incomingName">User</h3>
-    <p id="incomingType">Incoming call</p>
-    <div class="inc-actions">
-      <button id="rejectCall" class="in-btn reject"><i class="fa-solid fa-phone-slash"></i></button>
-      <button id="acceptCall" class="in-btn accept"><i class="fa-solid fa-phone"></i></button>
-    </div>
-  </div>
+<!-- ═══════════════════════════════════════════════════════
+MODALS — placed OUTSIDE #appScreen (critical!)
+═══════════════════════════════════════════════════════ -->
+
+<div id="friendsModal" class="modal hidden"><div class="modal-card inbox-card">
+<button type="button" class="modal-close" id="closeFriendsModal"><i class="fa-solid fa-xmark"></i></button>
+<h2><i class="fa-solid fa-user-group"></i> Friends</h2>
+<div class="friends-tabs-wrapper"><div class="friends-tabs">
+<button type="button" class="ftab active" data-ftab="my-friends">My Friends</button>
+<button type="button" class="ftab" data-ftab="requests">Requests</button>
+<button type="button" class="ftab" data-ftab="sent">Sent</button>
+<button type="button" class="ftab" data-ftab="suggestions">Suggestions</button>
+</div></div>
+<div class="friends-modal-body">
+<div id="myFriendsList" class="friends-list-section"></div>
+<div id="mobileFriendRequestsList" class="friends-list-section hidden"></div>
+<div id="mobileSentRequestsList" class="friends-list-section hidden"></div>
+<div id="mobileSuggestionsList" class="friends-list-section hidden"></div>
+</div></div></div>
+
+<div id="messengerModal" class="messenger-modal hidden">
+<div class="messenger-header"><div class="messenger-user-info"><div class="avatar-small" id="chatAvatar"><i class="fa-solid fa-user"></i></div><div class="user-status-wrap"><h3 id="chatWithName">Messenger</h3><div class="user-status"><span class="online-dot"></span><span>Active now</span></div></div></div><button type="button" class="messenger-close" id="closeMessenger"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="messenger-body" id="chatMessages"></div>
+<div class="messenger-footer"><input type="text" id="chatInput" placeholder="Type a message..."><button type="button" id="sendChatBtn"><i class="fa-solid fa-paper-plane"></i></button></div>
 </div>
 
-<!-- Story viewer -->
-<div id="storyViewer" class="story-viewer hidden">
-  <div class="story-progress"><div id="storyProgressFill"></div></div>
-  <div class="story-head">
-    <div id="storyAvatar"></div>
-    <div class="story-meta"><div id="storyName"></div><div id="storyTime"></div></div>
-    <button id="closeStory" class="story-close"><i class="fa-solid fa-xmark"></i></button>
-  </div>
-  <div id="storyMedia" class="story-media"></div>
-  <div id="storyCaption" class="story-caption"></div>
-  <button id="prevStory" class="story-nav left"><i class="fa-solid fa-chevron-left"></i></button>
-  <button id="nextStory" class="story-nav right"><i class="fa-solid fa-chevron-right"></i></button>
+<div id="messengerInboxModal" class="modal hidden"><div class="modal-card inbox-card">
+<button type="button" class="modal-close" id="closeInbox"><i class="fa-solid fa-xmark"></i></button>
+<h2><i class="fa-brands fa-facebook-messenger"></i> Chats</h2>
+<div id="inboxList" class="inbox-list"></div>
+</div></div>
+
+<div id="profileModal" class="modal hidden"><div class="modal-card profile-modal-v2">
+<button type="button" class="modal-close profile-close-btn" id="closeProfile"><i class="fa-solid fa-xmark"></i></button>
+<div class="profile-cover-wrapper"><div class="profile-cover" id="profileCover"></div><div class="profile-cover-overlay"></div><label for="profileCoverFile" class="cover-upload-btn"><i class="fa-solid fa-camera"></i><span>Change Cover</span></label><input type="file" id="profileCoverFile" accept="image/*" hidden></div>
+<div class="profile-avatar-wrapper overlap-cover"><div class="profile-avatar-ring"></div><div class="profile-avatar" id="profileAvatar"><i class="fa-solid fa-user"></i></div><label for="profileAvatarFile" class="avatar-upload-btn"><i class="fa-solid fa-camera"></i></label><input type="file" id="profileAvatarFile" accept="image/*" hidden></div>
+<div class="profile-info-section"><h2 id="profileDisplayName" class="profile-display-name">—</h2>
+<div class="profile-username-row"><span class="profile-username" id="profileUsername">@username</span><button type="button" class="username-icon-btn" id="copyUsernameBtn"><i class="fa-solid fa-copy"></i></button><button type="button" class="username-icon-btn" id="editUsernameBtn"><i class="fa-solid fa-pen"></i></button></div>
+<p class="profile-joined" id="profileJoined"><i class="fa-solid fa-calendar"></i> Joined recently</p></div>
+<div class="profile-stats-grid" id="profileStats"></div>
+<div class="profile-details-preview" id="profileDetailsPreview"></div>
+<form class="profile-form" id="profileForm" novalidate>
+<div class="profile-form-group"><label><i class="fa-solid fa-user"></i> Display Name</label><div class="profile-input-wrap"><input type="text" id="profileName" placeholder="Your name" maxlength="40"><span class="profile-input-counter" id="profileNameCount">0/40</span></div></div>
+<div class="profile-form-group"><label><i class="fa-solid fa-quote-left"></i> Bio</label><div class="profile-input-wrap textarea-wrap"><textarea id="profileBio" placeholder="Tell us about yourself..." maxlength="150" rows="3"></textarea><span class="profile-input-counter" id="profileBioCount">0/150</span></div></div>
+<div class="profile-form-section"><div class="profile-form-section-title"><i class="fa-solid fa-circle-info"></i> About</div></div>
+<div class="profile-form-group"><label><i class="fa-solid fa-briefcase"></i> Works at</label><div class="profile-input-wrap"><input type="text" id="profileOccupation" placeholder="Company" maxlength="60"></div></div>
+<div class="profile-form-group"><label><i class="fa-solid fa-graduation-cap"></i> Studied at</label><div class="profile-input-wrap"><input type="text" id="profileEducation" placeholder="School" maxlength="60"></div></div>
+<div class="profile-form-group"><label><i class="fa-solid fa-house"></i> Lives in</label><div class="profile-input-wrap"><input type="text" id="profileLocation" placeholder="City" maxlength="60"></div></div>
+<div class="profile-form-group"><label><i class="fa-solid fa-location-dot"></i> From</label><div class="profile-input-wrap"><input type="text" id="profileHometown" placeholder="Hometown" maxlength="60"></div></div>
+<div class="profile-form-group"><label><i class="fa-solid fa-heart"></i> Relationship</label><div class="profile-input-wrap"><select id="profileRelationship" class="profile-select"><option value="">Select</option><option value="Single">Single</option><option value="In a relationship">In a relationship</option><option value="Engaged">Engaged</option><option value="Married">Married</option><option value="It's complicated">It's complicated</option></select></div></div>
+<div class="profile-form-group"><label><i class="fa-solid fa-star"></i> Hobbies</label><div class="profile-input-wrap textarea-wrap"><textarea id="profileHobbies" placeholder="Reading, Gaming..." maxlength="200" rows="2"></textarea><span class="profile-input-counter" id="profileHobbiesCount">0/200</span></div></div>
+<div class="profile-form-group"><label><i class="fa-solid fa-link"></i> Website</label><div class="profile-input-wrap"><input type="url" id="profileWebsite" placeholder="https://..." maxlength="100"></div></div>
+<div class="profile-actions-v2"><button type="button" class="btn-ghost-action" id="cancelProfileEdit"><i class="fa-solid fa-xmark"></i><span>Discard</span></button><button type="submit" class="btn-primary-action" id="saveProfileBtn"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Update Profile</span></button></div>
+</form></div></div>
+
+<div id="userProfileModal" class="modal hidden"><div class="modal-card profile-modal-card">
+<button type="button" class="modal-close" id="closeUserProfile"><i class="fa-solid fa-xmark"></i></button>
+<div class="profile-cover-wrapper"><div class="profile-cover" id="viewProfileCover"></div></div>
+<div class="profile-avatar-wrapper overlap-cover"><div class="profile-avatar" id="viewProfileAvatar"><i class="fa-solid fa-user"></i></div></div>
+<h2 id="viewProfileName" style="text-align:center"></h2>
+<p id="viewProfileBio" style="text-align:center;color:var(--text-secondary)"></p>
+<div class="profile-stats" id="viewProfileStats"></div>
+<div class="view-profile-actions" id="viewProfileActions"></div>
+<div class="profile-tabs-wrap"><button type="button" class="profile-tab active" data-ptab="posts"><i class="fa-solid fa-newspaper"></i> Posts</button><button type="button" class="profile-tab" data-ptab="photos"><i class="fa-solid fa-images"></i> Photos</button></div>
+<div id="viewProfilePosts" class="view-profile-posts"></div>
+<div id="viewProfilePhotos" class="photo-gallery hidden"></div>
+</div></div>
+
+<div id="savedPostsModal" class="modal hidden"><div class="modal-card inbox-card">
+<button type="button" class="modal-close" id="closeSaved"><i class="fa-solid fa-xmark"></i></button>
+<h2><i class="fa-solid fa-bookmark"></i> Saved Posts</h2>
+<div id="savedPostsList" class="saved-posts-list"></div>
+</div></div>
+
+<div id="settingsModal" class="modal hidden"><div class="modal-card">
+<button type="button" class="modal-close" id="closeSettings"><i class="fa-solid fa-xmark"></i></button>
+<h2><i class="fa-solid fa-gear"></i> Settings</h2>
+<div class="settings-list">
+<div class="settings-item"><div><h4>Dark Mode</h4><p>Switch theme</p></div><label class="switch"><input type="checkbox" id="settingsDarkToggle"><span class="slider"></span></label></div>
+<div class="settings-item"><div><h4>Version</h4><p>Nexivos v14</p></div></div>
+</div></div></div>
+
+<div id="editPostModal" class="modal hidden"><div class="modal-card">
+<button type="button" class="modal-close" id="closeEditPost"><i class="fa-solid fa-xmark"></i></button>
+<h2><i class="fa-solid fa-pen"></i> Edit Post</h2>
+<div class="input-group textarea-group"><textarea id="editPostText" placeholder="Edit..."></textarea></div>
+<button type="button" class="btn-primary" id="saveEditPostBtn"><i class="fa-solid fa-check"></i> Save</button>
+</div></div>
+
+<div id="storyModal" class="modal hidden"><div class="modal-card">
+<button type="button" class="modal-close" id="closeStory"><i class="fa-solid fa-xmark"></i></button>
+<h2><i class="fa-solid fa-circle-plus"></i> Create Story</h2>
+<label for="storyMedia" class="file-drop-zone"><i class="fa-solid fa-cloud-arrow-up"></i><span>Choose photo or video</span></label>
+<input type="file" id="storyMedia" accept="image/*,video/*" hidden>
+<span id="storyPreviewName" class="media-preview"></span>
+<button type="button" class="btn-primary" id="uploadStoryBtn"><i class="fa-solid fa-upload"></i> Upload Story</button>
+</div></div>
+
+<div id="viewStoryModal" class="modal hidden"><div class="story-viewer">
+<div class="story-progress"></div>
+<div class="story-header"><div class="avatar" id="storyViewerAvatar"><i class="fa-solid fa-user"></i></div><span id="storyViewerName"></span></div>
+<button type="button" class="modal-close story-close" id="closeViewStory"><i class="fa-solid fa-xmark"></i></button>
+<div id="storyMediaContainer"></div>
+</div></div>
+
+<div id="reactionViewerModal" class="modal hidden"><div class="modal-card inbox-card">
+<button type="button" class="modal-close" id="closeReactionViewer"><i class="fa-solid fa-xmark"></i></button>
+<h2><i class="fa-solid fa-heart" style="color:#ef4444"></i> Reactions</h2>
+<div id="reactionViewerTabs" class="reaction-tabs"></div>
+<div id="reactionViewerList" class="reaction-viewer-list"></div>
+</div></div>
+
+<div id="reactionPicker" class="reaction-picker hidden">
+<button type="button" data-reaction="like">👍</button><button type="button" data-reaction="love">❤️</button>
+<button type="button" data-reaction="haha">😂</button><button type="button" data-reaction="wow">😮</button>
+<button type="button" data-reaction="sad">😢</button><button type="button" data-reaction="angry">😡</button>
 </div>
 
-<div id="toast" class="toast hidden"></div>
-<script src="/js/app.js?v=20"></script>
-<script>
-function switchTab(name) {
-  var login = document.getElementById('loginStep1');
-  var signup = document.getElementById('signupStep1');
-  var login2 = document.getElementById('loginStep2');
-  var signup2 = document.getElementById('signupStep2');
-  var t1 = document.getElementById('tabLogin');
-  var t2 = document.getElementById('tabRegister');
-  var t3 = document.getElementById('tabLogin2');
-  var t4 = document.getElementById('tabRegister2');
+<div id="emojiPicker" class="emoji-picker hidden">
+<span data-emoji="😀">😀</span><span data-emoji="😂">😂</span><span data-emoji="🥰">🥰</span>
+<span data-emoji="😍">😍</span><span data-emoji="🤔">🤔</span><span data-emoji="😎">😎</span>
+<span data-emoji="😢">😢</span><span data-emoji="😡">😡</span><span data-emoji="👍">👍</span>
+<span data-emoji="❤️">❤️</span><span data-emoji="🔥">🔥</span><span data-emoji="🎉">🎉</span>
+<span data-emoji="🙏">🙏</span><span data-emoji="💯">💯</span><span data-emoji="👏">👏</span>
+</div>
 
-  if (name === 'login') {
-    if (login) login.classList.remove('hidden');
-    if (signup) signup.classList.add('hidden');
-    if (login2) login2.classList.add('hidden');
-    if (signup2) signup2.classList.add('hidden');
-    if (t1) t1.classList.add('active');
-    if (t2) t2.classList.remove('active');
-    if (t3) t3.classList.add('active');
-    if (t4) t4.classList.remove('active');
-  } else {
-    if (login) login.classList.add('hidden');
-    if (signup) signup.classList.remove('hidden');
-    if (login2) login2.classList.add('hidden');
-    if (signup2) signup2.classList.add('hidden');
-    if (t1) t1.classList.remove('active');
-    if (t2) t2.classList.add('active');
-    if (t3) t3.classList.remove('active');
-    if (t4) t4.classList.add('active');
-  }
-  var m = document.getElementById('authMsg');
-  if (m) m.textContent = '';
-  console.log('[Tabs] Switched to:', name);
-}
-window.switchTab = switchTab;
-console.log('[Tabs] switchTab function ready');
-</script>
-<script>
-/* RADIO TABS SCRIPT */
-(function(){
-  function setTab(name) {
-    var l = document.getElementById('loginStep1');
-    var s = document.getElementById('signupStep1');
-    var l2 = document.getElementById('loginStep2');
-    var s2 = document.getElementById('signupStep2');
-    var t1 = document.getElementById('tabLogin');
-    var t2 = document.getElementById('tabRegister');
-    var t3 = document.getElementById('tabLogin2');
-    var t4 = document.getElementById('tabRegister2');
-    if (name === 'signup') {
-      if (l) l.style.display = 'none';
-      if (s) s.style.display = 'block';
-      if (l2) l2.style.display = 'none';
-      if (s2) s2.style.display = 'none';
-      if (t1) t1.classList.remove('active');
-      if (t2) t2.classList.add('active');
-      if (t3) t3.classList.remove('active');
-      if (t4) t4.classList.add('active');
-    } else {
-      if (l) l.style.display = 'block';
-      if (s) s.style.display = 'none';
-      if (l2) l2.style.display = 'none';
-      if (s2) s2.style.display = 'none';
-      if (t1) t1.classList.add('active');
-      if (t2) t2.classList.remove('active');
-    }
-    var m = document.getElementById('authMsg');
-    if (m) m.textContent = '';
-    console.log('[RadioTabs] Switched:', name);
-  }
-  document.addEventListener('change', function(e) {
-    if (e.target.name === 'authtab') {
-      if (e.target.id === 'radioSignup') setTab('signup');
-      else setTab('login');
-    }
-  });
-  document.addEventListener('click', function(e) {
-    var seg = e.target.closest('.seg');
-    if (!seg) return;
-    var txt = seg.textContent.trim();
-    if (txt === 'Sign Up') setTab('signup');
-    else if (txt === 'Sign In') setTab('login');
-  });
-  window.setTab = setTab;
-  window.switchTab = setTab;  /* alias for old onclick handlers */
-  console.log('[RadioTabs] Ready');
-})();
-</script>
-<script>
-/* AUTH V4 FINAL BIND — runs after all other scripts */
-(function() {
-  function byId(id) { return document.getElementById(id); }
-  function show(id) { var e = byId(id); if (e) e.style.display = 'block'; }
-  function hide(id) { var e = byId(id); if (e) e.style.display = 'none'; }
-  function setMsg(text, color) {
-    var m = byId('authMsg');
-    if (m) { m.textContent = text || ''; m.style.color = color || 'var(--red)'; }
-  }
+<div id="usernameEditModal" class="modal hidden"><div class="modal-card">
+<button type="button" class="modal-close" id="closeUsernameModal"><i class="fa-solid fa-xmark"></i></button>
+<h2><i class="fa-solid fa-at"></i> Change Username</h2>
+<div class="form-field"><label>Username</label><div class="field-input-wrap"><i class="fa-solid fa-at field-icon"></i><input type="text" id="newUsernameInput" placeholder="your_username" maxlength="20" autocomplete="off"></div><div class="username-status" id="usernameStatus"></div></div>
+<div class="username-rules"><i class="fa-solid fa-circle-info"></i><div><strong>3-20 chars</strong> · a-z, 0-9, _</div></div>
+<button type="button" class="btn-primary" id="saveUsernameBtn" disabled><i class="fa-solid fa-check"></i> Save Username</button>
+</div></div>
 
-  async function post(path, body) {
-    console.log('[Auth v4] POST', path, body);
-    var res = await fetch('/api' + path, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
-    });
-    var data = await res.json().catch(function() { return { error: 'HTTP ' + res.status }; });
-    console.log('[Auth v4] Response', res.status, data);
-    if (!res.ok) throw new Error(data.error || 'HTTP ' + res.status);
-    return data;
-  }
+<!-- ═══ FORGOT PASSWORD MODAL ═══ -->
+<div id="forgotModal" class="modal hidden"><div class="modal-card" style="max-width:420px">
+<button type="button" class="modal-close" id="closeForgot"><i class="fa-solid fa-xmark"></i></button>
+<div class="forgot-step active" data-step="1">
+<div class="forgot-icon"><i class="fa-solid fa-key"></i></div>
+<h2 class="forgot-title">Forgot Password?</h2>
+<p class="forgot-sub">Enter your email to receive a reset code</p>
+<div class="form-field"><label>Email</label><div class="field-input-wrap"><i class="fa-solid fa-envelope field-icon"></i><input type="email" id="forgotEmail" placeholder="you@example.com"></div></div>
+<button type="button" class="btn-auth-submit" id="sendResetCodeBtn"><span class="btn-text">Send Reset Code</span><i class="fa-solid fa-arrow-right btn-icon"></i></button>
+<p class="error-msg" id="forgotError1"></p>
+</div>
+<div class="forgot-step" data-step="2">
+<div class="forgot-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+<h2 class="forgot-title">Enter Code</h2>
+<p class="forgot-sub">Sent to <strong id="forgotEmailDisplay"></strong></p>
+<div class="form-field"><label>6-digit code</label><div class="field-input-wrap"><i class="fa-solid fa-shield-halved field-icon"></i><input type="text" id="forgotCode" placeholder="000000" maxlength="6" inputmode="numeric"></div></div>
+<button type="button" class="btn-auth-submit" id="verifyCodeBtn"><span class="btn-text">Verify</span><i class="fa-solid fa-arrow-right btn-icon"></i></button>
+<p class="error-msg" id="forgotError2"></p>
+<button type="button" class="forgot-back" id="backToStep1"><i class="fa-solid fa-arrow-left"></i> Change email</button>
+</div>
+<div class="forgot-step" data-step="3">
+<div class="forgot-icon success"><i class="fa-solid fa-lock-open"></i></div>
+<h2 class="forgot-title">Set New Password</h2>
+<div class="form-field"><label>New password</label><div class="field-input-wrap"><i class="fa-solid fa-lock field-icon"></i><input type="password" id="newPassword" placeholder="6+ chars"><button type="button" class="password-toggle" data-target="newPassword"><i class="fa-solid fa-eye"></i></button></div></div>
+<div class="form-field"><label>Confirm</label><div class="field-input-wrap"><i class="fa-solid fa-lock field-icon"></i><input type="password" id="confirmPassword" placeholder="Re-enter"><button type="button" class="password-toggle" data-target="confirmPassword"><i class="fa-solid fa-eye"></i></button></div></div>
+<button type="button" class="btn-auth-submit" id="resetPasswordBtn"><span class="btn-text">Reset Password</span><i class="fa-solid fa-check btn-icon"></i></button>
+<p class="error-msg" id="forgotError3"></p>
+</div>
+<div class="forgot-step" data-step="4">
+<div class="forgot-icon success big"><i class="fa-solid fa-check"></i></div>
+<h2 class="forgot-title">Reset Complete!</h2>
+<p class="forgot-sub">Password changed.</p>
+<button type="button" class="btn-auth-submit" id="backToLoginBtn"><span class="btn-text">Back to Login</span><i class="fa-solid fa-arrow-right btn-icon"></i></button>
+</div>
+</div></div>
 
-  // ===== SIGNUP =====
-  async function onSignup(e) {
-    e.preventDefault();
-    setMsg('Sending verification code...', 'var(--text-3)');
-    var body = {
-      name: byId('regName') ? byId('regName').value.trim() : '',
-      username: byId('regUser') ? byId('regUser').value.trim() : '',
-      email: byId('regEmail') ? byId('regEmail').value.trim() : '',
-      password: byId('regPass') ? byId('regPass').value : ''
-    };
-    try {
-      var data = await post('/auth/signup/start', body);
-      window.__pendingSignupEmail = data.email;
-      byId('signupOtpEmail').textContent = data.email;
-      hide('signupStep1');
-      show('signupStep2');
-      setMsg('');
-      // Setup OTP inputs
-      var box = byId('signupOtpInputs');
-      var inputs = box.querySelectorAll('input');
-      inputs.forEach(function(inp, i) {
-        inp.value = '';
-        inp.oninput = function() {
-          if (inp.value && i < inputs.length - 1) inputs[i + 1].focus();
-          var code = Array.from(inputs).map(function(x) { return x.value; }).join('');
-          if (code.length === 6) verifySignup();
-        };
-      });
-      inputs[0].focus();
-      if (data.dev) {
-        var sm = byId('signupMsg');
-        if (sm) { sm.textContent = '⚠️ Check Termux terminal for OTP code'; sm.style.color = 'var(--orange)'; }
-      }
-    } catch (err) {
-      setMsg(err.message);
-    }
-  }
+<div id="confirmModal" class="modal confirm-modal hidden"><div class="confirm-card">
+<div class="confirm-icon" id="confirmIcon"><i class="fa-solid fa-question"></i></div>
+<h3 id="confirmTitle">Are you sure?</h3>
+<p id="confirmMessage">This cannot be undone.</p>
+<div class="confirm-actions"><button type="button" class="btn-secondary" id="confirmCancel">Cancel</button><button type="button" class="btn-danger" id="confirmOk">Confirm</button></div>
+</div></div>
 
-  async function verifySignup() {
-    var box = byId('signupOtpInputs');
-    var code = Array.from(box.querySelectorAll('input')).map(function(x) { return x.value; }).join('');
-    if (code.length !== 6) return;
-    var sm = byId('signupMsg');
-    if (sm) { sm.textContent = 'Verifying...'; sm.style.color = 'var(--text-3)'; }
-    try {
-      var data = await post('/auth/signup/verify', { email: window.__pendingSignupEmail, code: code });
-      localStorage.setItem('anik_token', data.token);
-      location.reload();
-    } catch (err) {
-      if (sm) { sm.textContent = err.message; sm.style.color = 'var(--red)'; }
-      box.querySelectorAll('input').forEach(function(x) { x.value = ''; });
-      box.querySelector('input').focus();
-    }
-  }
+<div id="mobileSearchOverlay">
+<div class="mobile-search-header">
+<button type="button" class="mobile-search-back" id="mobileSearchBack"><i class="fa-solid fa-arrow-left"></i></button>
+<div class="mobile-search-input-wrap"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="mobileSearchInput" placeholder="Search Nexivos..." autocomplete="off"><button type="button" class="mobile-search-clear" id="mobileSearchClear" style="display:none"><i class="fa-solid fa-xmark"></i></button></div>
+</div>
+<div id="mobileSearchResults" class="mobile-search-results"><div class="search-empty"><div class="empty-icon"><i class="fa-solid fa-magnifying-glass"></i></div><h4>Search Nexivos</h4><p>Find people, posts, hashtags</p></div></div>
+</div>
 
-  // ===== LOGIN =====
-  async function onLogin(e) {
-    e.preventDefault();
-    setMsg('Checking...', 'var(--text-3)');
-    var body = {
-      email: byId('loginId') ? byId('loginId').value.trim() : '',
-      password: byId('loginPass') ? byId('loginPass').value : ''
-    };
-    try {
-      var data = await post('/auth/login', body);
-      if (data.needsOTP) {
-        window.__pendingLoginEmail = data.email;
-        byId('loginOtpEmail').textContent = data.email;
-        hide('loginStep1');
-        show('loginStep2');
-        setMsg('');
-        var box = byId('loginOtpInputs');
-        var inputs = box.querySelectorAll('input');
-        inputs.forEach(function(inp, i) {
-          inp.value = '';
-          inp.oninput = function() {
-            if (inp.value && i < inputs.length - 1) inputs[i + 1].focus();
-            var code = Array.from(inputs).map(function(x) { return x.value; }).join('');
-            if (code.length === 6) verifyLogin();
-          };
-        });
-        inputs[0].focus();
-        if (data.dev) {
-          var lm = byId('loginMsg');
-          if (lm) { lm.textContent = '⚠️ Check Termux terminal for OTP code'; lm.style.color = 'var(--orange)'; }
-        }
-      }
-    } catch (err) {
-      setMsg(err.message);
-    }
-  }
+<div id="toastContainer" class="toast-container"></div>
 
-  async function verifyLogin() {
-    var box = byId('loginOtpInputs');
-    var code = Array.from(box.querySelectorAll('input')).map(function(x) { return x.value; }).join('');
-    if (code.length !== 6) return;
-    var lm = byId('loginMsg');
-    if (lm) { lm.textContent = 'Verifying...'; lm.style.color = 'var(--text-3)'; }
-    try {
-      var data = await post('/auth/login/verify', { email: window.__pendingLoginEmail, code: code });
-      localStorage.setItem('anik_token', data.token);
-      location.reload();
-    } catch (err) {
-      if (lm) { lm.textContent = err.message; lm.style.color = 'var(--red)'; }
-      box.querySelectorAll('input').forEach(function(x) { x.value = ''; });
-      box.querySelector('input').focus();
-    }
-  }
-
-  // Rebind forms every 300ms to override any old handlers
-  setInterval(function() {
-    var rf = byId('registerForm');
-    if (rf && rf.dataset.v4 !== '1') {
-      rf.dataset.v4 = '1';
-      rf.onsubmit = onSignup;
-      console.log('[Auth v4] registerForm bound');
-    }
-    var lf = byId('loginForm');
-    if (lf && lf.dataset.v4 !== '1') {
-      lf.dataset.v4 = '1';
-      lf.onsubmit = onLogin;
-      console.log('[Auth v4] loginForm bound');
-    }
-    var svb = byId('signupVerifyBtn');
-    if (svb && svb.dataset.v4 !== '1') {
-      svb.dataset.v4 = '1';
-      svb.onclick = function(e) { e.preventDefault(); verifySignup(); };
-    }
-    var lvb = byId('loginVerifyBtn');
-    if (lvb && lvb.dataset.v4 !== '1') {
-      lvb.dataset.v4 = '1';
-      lvb.onclick = function(e) { e.preventDefault(); verifyLogin(); };
-    }
-  }, 300);
-
-  window.__verifySignup = verifySignup;
-  window.__verifyLogin = verifyLogin;
-  console.log('[Auth v4] Installed');
-})();
-</script>
+<script src="/script.js?v=100"></script>
 </body>
 </html>

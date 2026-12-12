@@ -1,8 +1,9 @@
 services:
   - type: web
-    name: anik-social-media
+    name: nexivos-social
     runtime: node
     plan: free
+    region: singapore
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /api/health
@@ -11,9 +12,9 @@ services:
         value: production
       - key: JWT_SECRET
         generateValue: true
-      - key: EMAIL_USER
+      - key: JWT_2FA_SECRET
+        generateValue: true
+      - key: MAIL_USER
         sync: false
-      - key: EMAIL_PASS
-        sync: false
-      - key: EMAIL_FROM
+      - key: MAIL_PASS
         sync: false
