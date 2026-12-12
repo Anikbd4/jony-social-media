@@ -1,15 +1,16 @@
 services:
   - type: web
-    name: nexivos-social
+    name: qevon
     runtime: node
-    plan: free
-    region: singapore
+    plan: starter
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
+      - key: DATA_DIR
+        value: /var/data
       - key: JWT_SECRET
         generateValue: true
       - key: JWT_2FA_SECRET
@@ -18,3 +19,7 @@ services:
         sync: false
       - key: MAIL_PASS
         sync: false
+    disk:
+      name: qevon-data
+      mountPath: /var/data
+      sizeGB: 1

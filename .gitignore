@@ -3,7 +3,5 @@ node_modules/
 .env.*
 !.env.example
 db.json
-uploads/*
-!uploads/.gitkeep
+uploads/
 *.log
-.DS_Store

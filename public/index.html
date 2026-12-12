@@ -2,124 +2,138 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5.0,viewport-fit=cover">
-<meta name="theme-color" content="#1877f2">
-<title>Nexivos — Connect with Friends</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes,viewport-fit=cover">
+<meta name="theme-color" content="#facc15">
+<title>Qevon — Connect</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23facc15'/><circle cx='46' cy='44' r='19' stroke='%230a0a0a' stroke-width='10' fill='none'/><path d='M57 57 L73 73' stroke='%230a0a0a' stroke-width='10' stroke-linecap='round'/></svg>">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=100">
+<link rel="stylesheet" href="/style.css?v=1">
 </head>
 <body>
 
-<!-- ═══ AUTH SCREEN ═══ -->
 <div id="authScreen" class="auth-screen">
-<div class="auth-bg"><div class="bg-orb bg-orb-1"></div><div class="bg-orb bg-orb-2"></div><div class="bg-orb bg-orb-3"></div></div>
-<div class="auth-form-side"><div class="auth-card">
-<div class="mobile-brand"><div class="mobile-brand-logo"><i class="fa-solid fa-bolt"></i></div><h2>Nexivos</h2><p>Connect with friends worldwide</p></div>
-
+<div class="auth-card">
+<div class="mobile-brand">
+<div class="mobile-brand-logo"></div>
+<h2>Qevon</h2>
+<p>Connect. Share. Belong.</p>
+</div>
 <div class="auth-tabs">
-<button type="button" class="auth-tab active" data-tab="login"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
-<button type="button" class="auth-tab" data-tab="register"><i class="fa-solid fa-user-plus"></i> Sign Up</button>
-<span class="auth-tab-slider"></span>
+<button type="button" class="auth-tab active" data-tab="login">Login</button>
+<button type="button" class="auth-tab" data-tab="register">Sign Up</button>
 </div>
-
 <form id="loginForm" class="auth-form active-form" novalidate>
-<div class="form-heading"><h3>Welcome back!</h3><p>Log in to continue</p></div>
-<div class="form-field"><label>Email</label><div class="field-input-wrap"><i class="fa-solid fa-envelope field-icon"></i><input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email"></div></div>
-<div class="form-field"><label>Password</label><div class="field-input-wrap"><i class="fa-solid fa-lock field-icon"></i><input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password"><button type="button" class="password-toggle" data-target="loginPassword"><i class="fa-solid fa-eye"></i></button></div></div>
-<div class="form-row">
-<label class="checkbox-wrap"><input type="checkbox" id="rememberMe"><span class="checkbox-box"><i class="fa-solid fa-check"></i></span><span>Remember me</span></label>
-<button type="button" class="forgot-link" id="forgotPasswordBtn">Forgot password?</button>
-</div>
-<button type="submit" class="btn-auth-submit" id="loginBtn"><span class="btn-text">Log In</span><span class="btn-loader hidden"><i class="fa-solid fa-spinner fa-spin"></i></span><i class="fa-solid fa-arrow-right btn-icon"></i></button>
+<div class="form-field"><label>Email</label><div class="field-input-wrap"><i class="fa-solid fa-envelope field-icon"></i><input type="email" id="loginEmail" placeholder="you@example.com"></div></div>
+<div class="form-field"><label>Password</label><div class="field-input-wrap"><i class="fa-solid fa-lock field-icon"></i><input type="password" id="loginPassword" placeholder="Password"></div></div>
+<div class="form-row"><label class="checkbox-wrap"><input type="checkbox" id="rememberMe"><span class="checkbox-box"><i class="fa-solid fa-check"></i></span><span>Remember me</span></label><button type="button" class="forgot-link" id="forgotPasswordBtn">Forgot password?</button></div>
+<button type="submit" class="btn-auth-submit" id="loginBtn"><span class="btn-text">Log In</span><i class="fa-solid fa-arrow-right btn-icon"></i></button>
 <p class="error-msg" id="loginError"></p>
-<p class="auth-footer-text">New here? <a href="#" data-switch-to="register">Create account</a></p>
 </form>
-
 <form id="registerForm" class="auth-form" novalidate>
-<div class="form-heading"><h3>Create your account</h3><p>Join Nexivos today</p></div>
-<div class="form-field"><label>Full name</label><div class="field-input-wrap"><i class="fa-solid fa-user field-icon"></i><input type="text" id="regName" placeholder="John Doe" autocomplete="name"></div></div>
-<div class="form-field"><label>Email</label><div class="field-input-wrap"><i class="fa-solid fa-envelope field-icon"></i><input type="email" id="regEmail" placeholder="you@example.com" autocomplete="email"></div></div>
-<div class="form-field"><label>Password</label><div class="field-input-wrap"><i class="fa-solid fa-lock field-icon"></i><input type="password" id="regPassword" placeholder="At least 6 characters" autocomplete="new-password"><button type="button" class="password-toggle" data-target="regPassword"><i class="fa-solid fa-eye"></i></button></div><div class="password-strength" id="passwordStrength"><div class="strength-bars"><span></span><span></span><span></span><span></span></div><span class="strength-label">Password strength</span></div></div>
-<label class="checkbox-wrap terms-wrap" for="agreeTerms"><input type="checkbox" id="agreeTerms"><span class="checkbox-box"><i class="fa-solid fa-check"></i></span><span>I agree to <a href="#">Terms</a> &amp; <a href="#">Privacy</a></span></label>
-<button type="submit" class="btn-auth-submit" id="registerBtn"><span class="btn-text">Create Account</span><span class="btn-loader hidden"><i class="fa-solid fa-spinner fa-spin"></i></span><i class="fa-solid fa-arrow-right btn-icon"></i></button>
+<div class="form-field"><label>Full name</label><div class="field-input-wrap"><i class="fa-solid fa-user field-icon"></i><input type="text" id="regName" placeholder="John Doe"></div></div>
+<div class="form-field"><label>Email</label><div class="field-input-wrap"><i class="fa-solid fa-envelope field-icon"></i><input type="email" id="regEmail" placeholder="you@example.com"></div></div>
+<div class="form-field"><label>Password</label><div class="field-input-wrap"><i class="fa-solid fa-lock field-icon"></i><input type="password" id="regPassword" placeholder="At least 6 characters"></div></div>
+<label class="checkbox-wrap terms-wrap"><input type="checkbox" id="agreeTerms"><span class="checkbox-box"><i class="fa-solid fa-check"></i></span><span>I agree to <a href="#">Terms</a> &amp; <a href="#">Privacy</a></span></label>
+<button type="submit" class="btn-auth-submit" id="registerBtn"><span class="btn-text">Create Account</span><i class="fa-solid fa-arrow-right btn-icon"></i></button>
 <p class="error-msg" id="regError"></p>
-<p class="auth-footer-text">Already have an account? <a href="#" data-switch-to="login">Log in</a></p>
 </form>
-
 <form id="signupVerifyForm" class="auth-form" novalidate>
-<div class="form-heading"><h3>Check your inbox</h3><p>Code sent to <strong id="signupVerifyEmail" style="color:var(--primary)">—</strong></p></div>
-<div class="form-field"><label>6-digit code</label><div class="field-input-wrap"><i class="fa-solid fa-shield-halved field-icon"></i><input type="text" id="signupCode" placeholder="000000" maxlength="6" inputmode="numeric" autocomplete="one-time-code"></div></div>
-<button type="submit" class="btn-auth-submit" id="signupVerifyBtn"><span class="btn-text">Verify &amp; Create Account</span><span class="btn-loader hidden"><i class="fa-solid fa-spinner fa-spin"></i></span><i class="fa-solid fa-circle-check btn-icon"></i></button>
+<h3 style="text-align:center; margin-bottom:12px;">Check your inbox</h3>
+<p style="text-align:center; font-size:13px; margin-bottom:16px;">Code sent to <strong id="signupVerifyEmail"></strong></p>
+<div class="form-field"><label>6-digit code</label><div class="field-input-wrap"><i class="fa-solid fa-shield-halved field-icon"></i><input type="text" id="signupCode" placeholder="000000" maxlength="6" inputmode="numeric"></div></div>
+<button type="submit" class="btn-auth-submit" id="signupVerifyBtn">Verify &amp; Create</button>
 <p class="error-msg" id="signupVerifyError"></p>
-<div style="display:flex;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap">
-<button type="button" class="forgot-link" id="signupResendBtn">Resend code</button>
-<button type="button" class="forgot-link" id="signupBackBtn">← Change email</button>
-</div>
 </form>
-
 <form id="login2FAForm" class="auth-form" novalidate>
-<div class="form-heading"><h3>Two-step verification</h3><p>Code sent to <strong id="login2FAEmail" style="color:var(--primary)">—</strong></p></div>
-<div class="form-field"><label>Login code</label><div class="field-input-wrap"><i class="fa-solid fa-shield-halved field-icon"></i><input type="text" id="login2FACode" placeholder="000000" maxlength="6" inputmode="numeric" autocomplete="one-time-code"></div></div>
-<button type="submit" class="btn-auth-submit" id="login2FABtn"><span class="btn-text">Verify &amp; Log In</span><span class="btn-loader hidden"><i class="fa-solid fa-spinner fa-spin"></i></span><i class="fa-solid fa-arrow-right btn-icon"></i></button>
+<h3 style="text-align:center; margin-bottom:12px;">Two-step verification</h3>
+<p style="text-align:center; font-size:13px; margin-bottom:16px;">Code sent to <strong id="login2FAEmail"></strong></p>
+<div class="form-field"><label>Login code</label><div class="field-input-wrap"><i class="fa-solid fa-shield-halved field-icon"></i><input type="text" id="login2FACode" placeholder="000000" maxlength="6" inputmode="numeric"></div></div>
+<button type="submit" class="btn-auth-submit" id="login2FABtn">Verify &amp; Log In</button>
 <p class="error-msg" id="login2FAError"></p>
-<div style="display:flex;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap">
-<button type="button" class="forgot-link" id="login2FAResendBtn">Resend code</button>
-<button type="button" class="forgot-link" id="login2FABackBtn">← Back to login</button>
-</div>
 </form>
+</div>
+</div>
 
-</div></div></div>
-
-<!-- ═══ APP SCREEN ═══ -->
 <div id="appScreen" class="app-screen hidden">
-<header class="topbar"><div class="topbar-inner">
-<a href="#" class="logo-wrap" id="logoHome"><div class="logo-icon"><i class="fa-solid fa-bolt"></i></div><span class="logo-text">Nexivos</span></a>
-<div class="topbar-search"><div class="search-wrap"><div class="search-box"><i class="fa-solid fa-magnifying-glass search-icon"></i><input type="text" id="searchInput" placeholder="Search Nexivos..." autocomplete="off"><button type="button" class="search-clear hidden" id="searchClear"><i class="fa-solid fa-xmark"></i></button></div><div id="searchDropdown" class="search-dropdown hidden"><div id="searchDropdownContent" class="search-dropdown-content"></div></div></div></div>
+<header class="topbar">
+<div class="topbar-inner">
+<a href="#" class="logo-wrap" id="logoHome"><div class="logo-icon"></div><span class="logo-text">Qevon</span></a>
 <div class="topbar-right">
 <button type="button" class="header-btn search-trigger" id="mobileSearchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
-<button type="button" class="header-btn theme-trigger" id="darkModeToggle"><i class="fa-solid fa-moon"></i></button>
-<div class="header-action-wrap"><button type="button" class="header-btn" id="messagesBtn"><i class="fa-brands fa-facebook-messenger"></i><span class="header-badge hidden" id="msgBadge">0</span></button><div id="messagesDropdown" class="header-dropdown hidden"><div class="dropdown-header"><h3>Messages</h3><button type="button" class="dropdown-link" id="viewAllMessages">See all</button></div><div id="messagesDropdownList" class="dropdown-list"></div></div></div>
-<div class="header-action-wrap"><button type="button" class="header-btn" id="notificationBtn"><i class="fa-solid fa-bell"></i><span class="header-badge hidden" id="notifBadge">0</span></button><div id="notificationsDropdown" class="header-dropdown hidden"><div class="dropdown-header"><h3>Notifications</h3><button type="button" class="dropdown-link" id="markAllReadBtn">Mark all read</button></div><div id="notificationsList" class="dropdown-list"></div></div></div>
-<div class="header-action-wrap"><button type="button" class="header-avatar-btn" id="userMenuBtn"><div class="header-avatar" id="headerAvatar"><i class="fa-solid fa-user"></i></div><span class="header-online"></span></button>
+<div class="header-action-wrap"><button type="button" class="header-btn" id="messagesBtn"><i class="fa-brands fa-facebook-messenger"></i><span class="header-badge hidden" id="msgBadge">0</span></button></div>
+<div class="header-action-wrap"><button type="button" class="header-btn" id="notificationBtn"><i class="fa-solid fa-bell"></i><span class="header-badge hidden" id="notifBadge">0</span></button></div>
+<div class="header-action-wrap">
+<button type="button" class="header-avatar-btn" id="userMenuBtn"><div class="header-avatar" id="headerAvatar"><i class="fa-solid fa-user"></i></div></button>
 <div id="userMenuDropdown" class="header-dropdown user-menu-dropdown hidden">
-<div class="user-menu-header"><div class="user-menu-avatar" id="userMenuAvatar"><i class="fa-solid fa-user"></i></div><div class="user-menu-info"><h4 id="userMenuName">Loading...</h4><p id="userMenuEmail">—</p></div></div>
+<div class="user-menu-header"><div class="user-menu-avatar" id="userMenuAvatar"></div><div class="user-menu-info"><h4 id="userMenuName">Loading...</h4><p id="userMenuEmail">—</p></div></div>
 <div class="user-menu-divider"></div>
 <button type="button" class="user-menu-item" id="menuViewProfile"><i class="fa-solid fa-user"></i> View Profile</button>
 <button type="button" class="user-menu-item" id="menuSavedPosts"><i class="fa-solid fa-bookmark"></i> Saved Posts</button>
 <button type="button" class="user-menu-item" id="menuSettings"><i class="fa-solid fa-gear"></i> Settings</button>
 <div class="user-menu-divider"></div>
 <button type="button" class="user-menu-item danger" id="menuLogout"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
-</div></div>
-</div></div></header>
+</div>
+</div>
+</div>
+</div>
+</header>
 
 <div class="main-container">
 <aside class="left-sidebar">
 <div class="sidebar-item" id="sidebarProfile"><div class="avatar-small" id="sidebarAvatar"><i class="fa-solid fa-user"></i></div><span id="sidebarName">My Profile</span></div>
-<div class="sidebar-item" id="sidebarFriends"><div class="sidebar-icon-wrapper"><i class="fa-solid fa-user-group"></i></div><span>Friends</span><span class="sidebar-count hidden" id="sidebarFriendsCount">0</span></div>
-<div class="sidebar-item" id="sidebarMessenger"><div class="sidebar-icon-wrapper"><i class="fa-brands fa-facebook-messenger"></i></div><span>Messenger</span></div>
+<div class="sidebar-item" id="sidebarFriends"><div class="sidebar-icon-wrapper"><i class="fa-solid fa-user-group"></i></div><span>Friends</span></div>
 <div class="sidebar-item" id="sidebarSaved"><div class="sidebar-icon-wrapper"><i class="fa-solid fa-bookmark"></i></div><span>Saved Posts</span></div>
 </aside>
 
 <main class="feed-container">
 <div class="stories-container" id="storiesContainer"></div>
+
 <div class="create-post-card">
-<div class="create-post-top"><div class="avatar" id="myAvatarSmall"><i class="fa-solid fa-user"></i></div><textarea id="postText" placeholder="What's on your mind?"></textarea></div>
-<div class="create-post-bottom"><label for="postMedia" class="media-label"><i class="fa-solid fa-photo-film"></i> Photo/Video<input type="file" id="postMedia" accept="image/*,video/*" hidden></label><span id="mediaPreviewName" class="media-name"></span><button type="button" class="btn-post" id="createPostBtn"><i class="fa-solid fa-paper-plane"></i> Post</button></div>
+<div class="create-post-top">
+<div class="avatar" id="myAvatarSmall"><i class="fa-solid fa-user"></i></div>
+<div class="create-post-input" id="createPostTrigger"><span>What's on your mind, <strong id="createPostName">friend</strong>?</span></div>
 </div>
+<textarea id="postText" class="post-text-input" placeholder="What's on your mind?"></textarea>
+<div id="nxColorPicker" style="display:none; position:absolute; bottom:60px; left:16px; background:var(--card-solid); border-radius:16px; padding:12px; box-shadow:0 10px 30px rgba(0,0,0,0.15); border:1px solid var(--border); z-index:99999; grid-template-columns:repeat(4,1fr); gap:8px;"></div>
+<div id="nxEmojiPicker" style="display:none; position:absolute; bottom:60px; left:16px; right:16px; max-width:320px; background:var(--card-solid); border-radius:16px; padding:12px; box-shadow:0 10px 30px rgba(0,0,0,0.15); border:1px solid var(--border); z-index:99999; grid-template-columns:repeat(auto-fill,minmax(36px,1fr)); gap:6px; max-height:220px; overflow-y:auto;"></div>
+
+<div class="create-post-actions" id="createPostActions">
+<button type="button" class="cp-action-btn" id="cpPhotoBtn"><i class="fa-solid fa-images" style="color:#45bd62"></i><span>Photo</span></button>
+<button type="button" class="cp-action-btn" id="cpColorBtn"><i class="fa-solid fa-palette" style="color:#f7b928"></i><span>Color</span></button>
+<button type="button" class="cp-action-btn" id="cpFeelingBtn"><i class="fa-solid fa-face-smile" style="color:#f7b928"></i><span>Mood</span></button>
+</div>
+
+<div class="create-post-footer" id="createPostFooter">
+<div class="cp-footer-left">
+<button type="button" class="cp-footer-btn" id="cpMediaBtn"><i class="fa-solid fa-images" style="color:#45bd62"></i></button>
+<button type="button" class="cp-footer-btn" id="cpColorBtn2"><i class="fa-solid fa-palette" style="color:#f7b928"></i></button>
+<button type="button" class="cp-footer-btn privacy-toggle" id="privacyBtn"><i class="fa-solid fa-globe" style="color:#1877f2"></i></button>
+</div>
+<div class="cp-footer-right">
+<button type="button" class="cp-cancel-btn" id="cpCancelBtn">Cancel</button>
+<button type="button" class="cp-submit-btn" id="createPostBtn"><i class="fa-solid fa-paper-plane"></i> Post</button>
+</div>
+</div>
+<input type="file" id="postMedia" accept="image/*,video/*" hidden>
+<div id="nxMediaPreview" style="display:none; margin-top:12px; border-radius:12px; overflow:hidden; border:1px solid var(--border);">
+<div style="position:relative;"><button id="removeMediaBtn" style="position:absolute;top:8px;right:8px;background:rgba(0,0,0,0.6);color:#fff;border:none;border-radius:50%;width:32px;height:32px;z-index:10;"><i class="fa-solid fa-xmark"></i></button><div id="mediaPreviewContent"></div></div>
+</div>
+<div id="privacyMenu" class="privacy-menu hidden" style="display:flex; flex-direction:column; gap:4px; position:absolute; background:var(--card-solid); border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.15); padding:8px; z-index:100;">
+<button type="button" data-privacy="public" class="active" style="padding:8px; display:flex; align-items:center; gap:10px;"><i class="fa-solid fa-globe"></i> Public</button>
+<button type="button" data-privacy="friends" style="padding:8px; display:flex; align-items:center; gap:10px;"><i class="fa-solid fa-user-group"></i> Friends</button>
+</div>
+</div>
+
 <div class="feed-filter-tabs">
-<button type="button" class="feed-tab active" data-filter="all"><i class="fa-solid fa-globe"></i> All</button>
-<button type="button" class="feed-tab" data-filter="friends"><i class="fa-solid fa-user-group"></i> Friends</button>
-<button type="button" class="feed-tab" data-filter="mine"><i class="fa-solid fa-user"></i> My Posts</button>
+<button type="button" class="feed-tab active" data-filter="all"><i class="fa-solid fa-house"></i><span>Feed</span></button>
+<button type="button" class="feed-tab" data-filter="friends"><i class="fa-solid fa-user-group"></i><span>Friends</span></button>
+<button type="button" class="feed-tab" data-filter="mine"><i class="fa-solid fa-user"></i><span>Mine</span></button>
+<button type="button" class="feed-tab" id="nxReelsTab" data-filter="reels"><i class="fa-solid fa-film"></i><span>Reels</span></button>
 </div>
+
 <div id="feed" class="feed"></div>
 </main>
-
-<aside class="right-sidebar">
-<div class="sidebar-section"><h3><i class="fa-solid fa-user-plus"></i> Friend Requests</h3><div id="friendRequestsList"></div></div>
-<div class="sidebar-section"><h3><i class="fa-solid fa-users"></i> People You May Know</h3><div id="suggestionsList"></div></div>
-<div class="sidebar-section"><h3><i class="fa-solid fa-comments"></i> Contacts</h3><div id="contactsList"></div></div>
-</aside>
 </div>
 
 <nav class="bottom-nav">
@@ -127,197 +141,184 @@
 <button type="button" class="bottom-nav-item" data-target="friends"><i class="fa-solid fa-user-group"></i><span>Friends</span></button>
 <button type="button" class="bottom-nav-item" data-target="create"><i class="fa-solid fa-circle-plus"></i><span>Create</span></button>
 <button type="button" class="bottom-nav-item" data-target="messenger"><i class="fa-brands fa-facebook-messenger"></i><span>Chat</span></button>
-<button type="button" class="bottom-nav-item" data-target="profile"><i class="fa-solid fa-user"></i><span>Profile</span></button>
+<button type="button" class="bottom-nav-item" data-target="profile"><i class="fa-solid fa-user" id="navProfileIcon"></i><span>Profile</span></button>
 </nav>
 </div>
 
-<!-- ═══════════════════════════════════════════════════════
-MODALS — placed OUTSIDE #appScreen (critical!)
-═══════════════════════════════════════════════════════ -->
+<!-- ═══════════ MODALS ═══════════ -->
+<div id="profileModal" class="modal hidden">
+<div class="modal-card" style="padding:0;">
+<button type="button" class="modal-close" id="closeProfile" style="position:absolute; top:14px; right:14px; background:rgba(0,0,0,0.6); color:#fff; z-index:999; width:36px; height:36px; border-radius:50%;"><i class="fa-solid fa-xmark"></i></button>
 
-<div id="friendsModal" class="modal hidden"><div class="modal-card inbox-card">
+<div id="profileViewMode">
+<div class="fb-profile-header">
+<div class="fb-cover-wrapper" style="position:relative; height:200px; background:var(--gradient);">
+<div class="fb-cover" id="profileCover" style="width:100%; height:100%; background-size:cover; background-position:center;"></div>
+<button type="button" class="fb-cover-edit-btn" id="changeCoverBtn" style="position:absolute; bottom:16px; right:16px; background:rgba(0,0,0,0.6); color:#fff; width:42px; height:42px; border-radius:50%; border:2px solid rgba(255,255,255,0.4);"><i class="fa-solid fa-camera"></i></button>
+<input type="file" id="profileCoverFile" accept="image/*" hidden>
+</div>
+<div class="fb-avatar-wrapper" style="display:flex; justify-content:center; margin-top:-70px; position:relative; z-index:20;">
+<div class="fb-avatar" id="profileAvatar" style="width:140px; height:140px; border-radius:50%; background:var(--bg); border:4px solid var(--card-solid); overflow:hidden; display:flex; align-items:center; justify-content:center; font-size:60px; color:var(--text-secondary);"><i class="fa-solid fa-user"></i></div>
+<button type="button" class="fb-avatar-edit-btn" id="changeAvatarBtn" style="position:absolute; bottom:5px; left:calc(50% + 45px); background:#e4e6eb; color:#000; width:36px; height:36px; border-radius:50%; border:3px solid var(--card-solid);"><i class="fa-solid fa-camera"></i></button>
+<input type="file" id="profileAvatarFile" accept="image/*" hidden>
+</div>
+<div class="fb-info-section" style="text-align:center; padding:12px 16px 16px;">
+<h2 id="profileDisplayName" style="font-size:26px; font-weight:800; margin-bottom:4px;">Loading...</h2>
+<p id="profileUsername" style="font-size:14px; color:var(--text-secondary); margin-bottom:16px;">@username</p>
+</div>
+<div class="fb-actions" style="display:flex; justify-content:center; gap:8px; padding:0 16px;">
+<button type="button" class="fb-btn-primary" id="btnAddStory" style="flex:1; padding:8px; border-radius:8px; font-weight:700; background:var(--primary); color:#000; border:none;"><i class="fa-solid fa-plus"></i> Story</button>
+<button type="button" class="fb-btn-secondary" id="btnToggleEdit" style="flex:1; padding:8px; border-radius:8px; font-weight:700; background:#e4e6eb; color:#000; border:none;"><i class="fa-solid fa-pen"></i> Edit Profile</button>
+<button type="button" class="fb-btn-secondary" id="btnMoreProfile" style="flex:0 0 40px; padding:8px; border-radius:8px; font-weight:700; background:#e4e6eb; color:#000; border:none;"><i class="fa-solid fa-ellipsis"></i></button>
+</div>
+</div>
+<div class="fb-tabs" style="display:flex; border-top:1px solid var(--border); padding:0 8px; overflow-x:auto;">
+<div class="fb-tab-item active" data-tab="posts" style="padding:16px; font-size:15px; font-weight:600; color:var(--text-secondary); cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap;">Posts</div>
+<div class="fb-tab-item" data-tab="about" style="padding:16px; font-size:15px; font-weight:600; color:var(--text-secondary); cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap;">About</div>
+<div class="fb-tab-item" data-tab="friends" style="padding:16px; font-size:15px; font-weight:600; color:var(--text-secondary); cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap;">Friends</div>
+<div class="fb-tab-item" data-tab="photos" style="padding:16px; font-size:15px; font-weight:600; color:var(--text-secondary); cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap;">Photos</div>
+</div>
+<div class="fb-content-area" style="padding:8px;">
+<div id="tab-content-posts" class="tab-pane"></div>
+<div id="tab-content-about" class="tab-pane hidden" style="background:var(--card-solid); border-radius:8px; padding:16px;">
+<h3 style="font-size:18px; font-weight:800; margin-bottom:12px;">Intro</h3>
+<p style="margin-bottom:8px; font-size:14px;"><i class="fa-solid fa-quote-left" style="color:var(--primary); width:20px;"></i> <span id="aboutBio">No bio</span></p>
+<p style="margin-bottom:8px; font-size:14px;"><i class="fa-solid fa-briefcase" style="color:var(--primary); width:20px;"></i> Works at <span id="aboutOccupation">-</span></p>
+<p style="margin-bottom:8px; font-size:14px;"><i class="fa-solid fa-graduation-cap" style="color:var(--primary); width:20px;"></i> Studied at <span id="aboutEducation">-</span></p>
+<p style="margin-bottom:8px; font-size:14px;"><i class="fa-solid fa-house" style="color:var(--primary); width:20px;"></i> Lives in <span id="aboutLocation">-</span></p>
+</div>
+<div id="tab-content-friends" class="tab-pane hidden"></div>
+<div id="tab-content-photos" class="tab-pane hidden"></div>
+</div>
+</div>
+
+<div id="profileEditMode" style="display:none; padding:20px; background:var(--bg); min-height:100vh;">
+<h2 style="font-size:22px; font-weight:800; margin-bottom:20px;">Edit Profile</h2>
+<form id="profileForm">
+<div style="margin-bottom:16px;"><label style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;">Display Name</label><input type="text" id="profileName" style="width:100%; padding:12px; border-radius:8px; border:1px solid var(--border); background:var(--card-solid);"></div>
+<div style="margin-bottom:16px;"><label style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;">Bio</label><textarea id="profileBio" rows="3" style="width:100%; padding:12px; border-radius:8px; border:1px solid var(--border); background:var(--card-solid);"></textarea></div>
+<div style="margin-bottom:16px;"><label style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;">Occupation</label><input type="text" id="profileOccupation" style="width:100%; padding:12px; border-radius:8px; border:1px solid var(--border); background:var(--card-solid);"></div>
+<div style="margin-bottom:16px;"><label style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;">Education</label><input type="text" id="profileEducation" style="width:100%; padding:12px; border-radius:8px; border:1px solid var(--border); background:var(--card-solid);"></div>
+<div style="margin-bottom:16px;"><label style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;">Location</label><input type="text" id="profileLocation" style="width:100%; padding:12px; border-radius:8px; border:1px solid var(--border); background:var(--card-solid);"></div>
+<div style="display:flex; gap:10px; margin-top:20px;">
+<button type="button" id="btnCancelEdit" style="flex:1; padding:14px; border-radius:8px; font-weight:700; background:#e4e6eb; border:none;">Cancel</button>
+<button type="submit" id="saveProfileBtn" style="flex:1; padding:14px; border-radius:8px; font-weight:700; background:var(--primary); border:none;">Save</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+
+<div id="friendsModal" class="modal hidden">
+<div class="modal-card inbox-card" style="max-width:460px; max-height:85vh; display:flex; flex-direction:column; padding:20px;">
 <button type="button" class="modal-close" id="closeFriendsModal"><i class="fa-solid fa-xmark"></i></button>
 <h2><i class="fa-solid fa-user-group"></i> Friends</h2>
-<div class="friends-tabs-wrapper"><div class="friends-tabs">
-<button type="button" class="ftab active" data-ftab="my-friends">My Friends</button>
-<button type="button" class="ftab" data-ftab="requests">Requests</button>
-<button type="button" class="ftab" data-ftab="sent">Sent</button>
-<button type="button" class="ftab" data-ftab="suggestions">Suggestions</button>
-</div></div>
-<div class="friends-modal-body">
+<div class="friends-tabs-wrapper" style="width:100%; overflow-x:auto; padding-bottom:8px; border-bottom:1px solid var(--border); margin-bottom:8px;">
+<div class="friends-tabs" style="display:flex; gap:8px;">
+<button type="button" class="ftab active" data-ftab="my-friends" style="padding:8px 16px; border-radius:20px; font-size:13px; font-weight:700; background:var(--primary); color:#000; border:none;">My Friends</button>
+<button type="button" class="ftab" data-ftab="requests" style="padding:8px 16px; border-radius:20px; font-size:13px; font-weight:700; background:var(--bg); color:var(--text-secondary); border:none;">Requests</button>
+<button type="button" class="ftab" data-ftab="sent" style="padding:8px 16px; border-radius:20px; font-size:13px; font-weight:700; background:var(--bg); color:var(--text-secondary); border:none;">Sent</button>
+<button type="button" class="ftab" data-ftab="suggestions" style="padding:8px 16px; border-radius:20px; font-size:13px; font-weight:700; background:var(--bg); color:var(--text-secondary); border:none;">Suggestions</button>
+</div>
+</div>
+<div class="friends-modal-body" style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:12px;">
 <div id="myFriendsList" class="friends-list-section"></div>
 <div id="mobileFriendRequestsList" class="friends-list-section hidden"></div>
 <div id="mobileSentRequestsList" class="friends-list-section hidden"></div>
 <div id="mobileSuggestionsList" class="friends-list-section hidden"></div>
-</div></div></div>
+</div>
+</div>
+</div>
 
 <div id="messengerModal" class="messenger-modal hidden">
-<div class="messenger-header"><div class="messenger-user-info"><div class="avatar-small" id="chatAvatar"><i class="fa-solid fa-user"></i></div><div class="user-status-wrap"><h3 id="chatWithName">Messenger</h3><div class="user-status"><span class="online-dot"></span><span>Active now</span></div></div></div><button type="button" class="messenger-close" id="closeMessenger"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="messenger-header"><div class="messenger-user-info"><div class="avatar-small" id="chatAvatar"></div><div><h3 id="chatWithName">Chat</h3></div></div><button type="button" class="messenger-close" id="closeMessenger"><i class="fa-solid fa-xmark"></i></button></div>
 <div class="messenger-body" id="chatMessages"></div>
 <div class="messenger-footer"><input type="text" id="chatInput" placeholder="Type a message..."><button type="button" id="sendChatBtn"><i class="fa-solid fa-paper-plane"></i></button></div>
 </div>
 
-<div id="messengerInboxModal" class="modal hidden"><div class="modal-card inbox-card">
+<div id="messengerInboxModal" class="modal hidden">
+<div class="modal-card inbox-card" style="max-width:460px;">
 <button type="button" class="modal-close" id="closeInbox"><i class="fa-solid fa-xmark"></i></button>
 <h2><i class="fa-brands fa-facebook-messenger"></i> Chats</h2>
-<div id="inboxList" class="inbox-list"></div>
-</div></div>
+<div id="inboxList" style="padding:10px;"></div>
+</div>
+</div>
 
-<div id="profileModal" class="modal hidden"><div class="modal-card profile-modal-v2">
-<button type="button" class="modal-close profile-close-btn" id="closeProfile"><i class="fa-solid fa-xmark"></i></button>
-<div class="profile-cover-wrapper"><div class="profile-cover" id="profileCover"></div><div class="profile-cover-overlay"></div><label for="profileCoverFile" class="cover-upload-btn"><i class="fa-solid fa-camera"></i><span>Change Cover</span></label><input type="file" id="profileCoverFile" accept="image/*" hidden></div>
-<div class="profile-avatar-wrapper overlap-cover"><div class="profile-avatar-ring"></div><div class="profile-avatar" id="profileAvatar"><i class="fa-solid fa-user"></i></div><label for="profileAvatarFile" class="avatar-upload-btn"><i class="fa-solid fa-camera"></i></label><input type="file" id="profileAvatarFile" accept="image/*" hidden></div>
-<div class="profile-info-section"><h2 id="profileDisplayName" class="profile-display-name">—</h2>
-<div class="profile-username-row"><span class="profile-username" id="profileUsername">@username</span><button type="button" class="username-icon-btn" id="copyUsernameBtn"><i class="fa-solid fa-copy"></i></button><button type="button" class="username-icon-btn" id="editUsernameBtn"><i class="fa-solid fa-pen"></i></button></div>
-<p class="profile-joined" id="profileJoined"><i class="fa-solid fa-calendar"></i> Joined recently</p></div>
-<div class="profile-stats-grid" id="profileStats"></div>
-<div class="profile-details-preview" id="profileDetailsPreview"></div>
-<form class="profile-form" id="profileForm" novalidate>
-<div class="profile-form-group"><label><i class="fa-solid fa-user"></i> Display Name</label><div class="profile-input-wrap"><input type="text" id="profileName" placeholder="Your name" maxlength="40"><span class="profile-input-counter" id="profileNameCount">0/40</span></div></div>
-<div class="profile-form-group"><label><i class="fa-solid fa-quote-left"></i> Bio</label><div class="profile-input-wrap textarea-wrap"><textarea id="profileBio" placeholder="Tell us about yourself..." maxlength="150" rows="3"></textarea><span class="profile-input-counter" id="profileBioCount">0/150</span></div></div>
-<div class="profile-form-section"><div class="profile-form-section-title"><i class="fa-solid fa-circle-info"></i> About</div></div>
-<div class="profile-form-group"><label><i class="fa-solid fa-briefcase"></i> Works at</label><div class="profile-input-wrap"><input type="text" id="profileOccupation" placeholder="Company" maxlength="60"></div></div>
-<div class="profile-form-group"><label><i class="fa-solid fa-graduation-cap"></i> Studied at</label><div class="profile-input-wrap"><input type="text" id="profileEducation" placeholder="School" maxlength="60"></div></div>
-<div class="profile-form-group"><label><i class="fa-solid fa-house"></i> Lives in</label><div class="profile-input-wrap"><input type="text" id="profileLocation" placeholder="City" maxlength="60"></div></div>
-<div class="profile-form-group"><label><i class="fa-solid fa-location-dot"></i> From</label><div class="profile-input-wrap"><input type="text" id="profileHometown" placeholder="Hometown" maxlength="60"></div></div>
-<div class="profile-form-group"><label><i class="fa-solid fa-heart"></i> Relationship</label><div class="profile-input-wrap"><select id="profileRelationship" class="profile-select"><option value="">Select</option><option value="Single">Single</option><option value="In a relationship">In a relationship</option><option value="Engaged">Engaged</option><option value="Married">Married</option><option value="It's complicated">It's complicated</option></select></div></div>
-<div class="profile-form-group"><label><i class="fa-solid fa-star"></i> Hobbies</label><div class="profile-input-wrap textarea-wrap"><textarea id="profileHobbies" placeholder="Reading, Gaming..." maxlength="200" rows="2"></textarea><span class="profile-input-counter" id="profileHobbiesCount">0/200</span></div></div>
-<div class="profile-form-group"><label><i class="fa-solid fa-link"></i> Website</label><div class="profile-input-wrap"><input type="url" id="profileWebsite" placeholder="https://..." maxlength="100"></div></div>
-<div class="profile-actions-v2"><button type="button" class="btn-ghost-action" id="cancelProfileEdit"><i class="fa-solid fa-xmark"></i><span>Discard</span></button><button type="submit" class="btn-primary-action" id="saveProfileBtn"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Update Profile</span></button></div>
-</form></div></div>
-
-<div id="userProfileModal" class="modal hidden"><div class="modal-card profile-modal-card">
-<button type="button" class="modal-close" id="closeUserProfile"><i class="fa-solid fa-xmark"></i></button>
-<div class="profile-cover-wrapper"><div class="profile-cover" id="viewProfileCover"></div></div>
-<div class="profile-avatar-wrapper overlap-cover"><div class="profile-avatar" id="viewProfileAvatar"><i class="fa-solid fa-user"></i></div></div>
-<h2 id="viewProfileName" style="text-align:center"></h2>
-<p id="viewProfileBio" style="text-align:center;color:var(--text-secondary)"></p>
-<div class="profile-stats" id="viewProfileStats"></div>
-<div class="view-profile-actions" id="viewProfileActions"></div>
-<div class="profile-tabs-wrap"><button type="button" class="profile-tab active" data-ptab="posts"><i class="fa-solid fa-newspaper"></i> Posts</button><button type="button" class="profile-tab" data-ptab="photos"><i class="fa-solid fa-images"></i> Photos</button></div>
-<div id="viewProfilePosts" class="view-profile-posts"></div>
-<div id="viewProfilePhotos" class="photo-gallery hidden"></div>
-</div></div>
-
-<div id="savedPostsModal" class="modal hidden"><div class="modal-card inbox-card">
-<button type="button" class="modal-close" id="closeSaved"><i class="fa-solid fa-xmark"></i></button>
-<h2><i class="fa-solid fa-bookmark"></i> Saved Posts</h2>
-<div id="savedPostsList" class="saved-posts-list"></div>
-</div></div>
-
-<div id="settingsModal" class="modal hidden"><div class="modal-card">
-<button type="button" class="modal-close" id="closeSettings"><i class="fa-solid fa-xmark"></i></button>
-<h2><i class="fa-solid fa-gear"></i> Settings</h2>
-<div class="settings-list">
-<div class="settings-item"><div><h4>Dark Mode</h4><p>Switch theme</p></div><label class="switch"><input type="checkbox" id="settingsDarkToggle"><span class="slider"></span></label></div>
-<div class="settings-item"><div><h4>Version</h4><p>Nexivos v14</p></div></div>
-</div></div></div>
-
-<div id="editPostModal" class="modal hidden"><div class="modal-card">
-<button type="button" class="modal-close" id="closeEditPost"><i class="fa-solid fa-xmark"></i></button>
-<h2><i class="fa-solid fa-pen"></i> Edit Post</h2>
-<div class="input-group textarea-group"><textarea id="editPostText" placeholder="Edit..."></textarea></div>
-<button type="button" class="btn-primary" id="saveEditPostBtn"><i class="fa-solid fa-check"></i> Save</button>
-</div></div>
-
-<div id="storyModal" class="modal hidden"><div class="modal-card">
+<div id="storyModal" class="modal hidden">
+<div class="modal-card">
 <button type="button" class="modal-close" id="closeStory"><i class="fa-solid fa-xmark"></i></button>
-<h2><i class="fa-solid fa-circle-plus"></i> Create Story</h2>
-<label for="storyMedia" class="file-drop-zone"><i class="fa-solid fa-cloud-arrow-up"></i><span>Choose photo or video</span></label>
+<h2>Create Story</h2>
+<label for="storyMedia" class="file-drop-zone" style="display:flex; flex-direction:column; align-items:center; padding:30px; border:2px dashed var(--primary); border-radius:16px; cursor:pointer;"><i class="fa-solid fa-cloud-arrow-up" style="font-size:30px; color:var(--primary); margin-bottom:10px;"></i><span>Choose photo/video</span></label>
 <input type="file" id="storyMedia" accept="image/*,video/*" hidden>
-<span id="storyPreviewName" class="media-preview"></span>
-<button type="button" class="btn-primary" id="uploadStoryBtn"><i class="fa-solid fa-upload"></i> Upload Story</button>
-</div></div>
-
-<div id="viewStoryModal" class="modal hidden"><div class="story-viewer">
-<div class="story-progress"></div>
-<div class="story-header"><div class="avatar" id="storyViewerAvatar"><i class="fa-solid fa-user"></i></div><span id="storyViewerName"></span></div>
-<button type="button" class="modal-close story-close" id="closeViewStory"><i class="fa-solid fa-xmark"></i></button>
-<div id="storyMediaContainer"></div>
-</div></div>
-
-<div id="reactionViewerModal" class="modal hidden"><div class="modal-card inbox-card">
-<button type="button" class="modal-close" id="closeReactionViewer"><i class="fa-solid fa-xmark"></i></button>
-<h2><i class="fa-solid fa-heart" style="color:#ef4444"></i> Reactions</h2>
-<div id="reactionViewerTabs" class="reaction-tabs"></div>
-<div id="reactionViewerList" class="reaction-viewer-list"></div>
-</div></div>
-
-<div id="reactionPicker" class="reaction-picker hidden">
-<button type="button" data-reaction="like">👍</button><button type="button" data-reaction="love">❤️</button>
-<button type="button" data-reaction="haha">😂</button><button type="button" data-reaction="wow">😮</button>
-<button type="button" data-reaction="sad">😢</button><button type="button" data-reaction="angry">😡</button>
+<button type="button" class="btn-primary" id="uploadStoryBtn" style="margin-top:16px; width:100%;">Upload Story</button>
+</div>
 </div>
 
-<div id="emojiPicker" class="emoji-picker hidden">
-<span data-emoji="😀">😀</span><span data-emoji="😂">😂</span><span data-emoji="🥰">🥰</span>
-<span data-emoji="😍">😍</span><span data-emoji="🤔">🤔</span><span data-emoji="😎">😎</span>
-<span data-emoji="😢">😢</span><span data-emoji="😡">😡</span><span data-emoji="👍">👍</span>
-<span data-emoji="❤️">❤️</span><span data-emoji="🔥">🔥</span><span data-emoji="🎉">🎉</span>
-<span data-emoji="🙏">🙏</span><span data-emoji="💯">💯</span><span data-emoji="👏">👏</span>
+<div id="viewStoryModal" class="modal hidden">
+<div class="story-viewer" style="width:100vw; height:100vh; background:#000; position:relative;">
+<div class="story-progress" style="position:absolute; top:10px; left:10px; right:10px; height:3px; display:flex; gap:4px; z-index:10;"></div>
+<button type="button" class="modal-close" id="closeViewStory" style="position:absolute; top:20px; right:16px; z-index:100; background:rgba(0,0,0,0.6); color:#fff; width:36px; height:36px; border-radius:50%;"><i class="fa-solid fa-xmark"></i></button>
+<div id="storyMediaContainer" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;"></div>
+</div>
 </div>
 
-<div id="usernameEditModal" class="modal hidden"><div class="modal-card">
-<button type="button" class="modal-close" id="closeUsernameModal"><i class="fa-solid fa-xmark"></i></button>
-<h2><i class="fa-solid fa-at"></i> Change Username</h2>
-<div class="form-field"><label>Username</label><div class="field-input-wrap"><i class="fa-solid fa-at field-icon"></i><input type="text" id="newUsernameInput" placeholder="your_username" maxlength="20" autocomplete="off"></div><div class="username-status" id="usernameStatus"></div></div>
-<div class="username-rules"><i class="fa-solid fa-circle-info"></i><div><strong>3-20 chars</strong> · a-z, 0-9, _</div></div>
-<button type="button" class="btn-primary" id="saveUsernameBtn" disabled><i class="fa-solid fa-check"></i> Save Username</button>
-</div></div>
+<div id="reelUploadModal" class="modal hidden">
+<div class="modal-card" style="max-width:500px; padding:20px;">
+<button type="button" class="modal-close" id="closeReelUpload"><i class="fa-solid fa-xmark"></i></button>
+<h2><i class="fa-solid fa-film"></i> Upload Reel</h2>
+<label for="reelMediaInput" id="reelDropZone" style="display:flex; flex-direction:column; align-items:center; padding:30px; border:2px dashed var(--primary); border-radius:16px; cursor:pointer; margin-bottom:12px;"><i class="fa-solid fa-video" style="font-size:30px; color:var(--primary); margin-bottom:10px;"></i><span>Select video</span></label>
+<input type="file" id="reelMediaInput" accept="video/*" hidden>
+<div id="reelPreviewWrapper" style="display:none; margin-bottom:12px;"><video id="reelPreviewVideo" controls style="width:100%; max-height:200px; border-radius:12px; background:#000;"></video></div>
+<textarea id="reelCaption" placeholder="Caption..." style="width:100%; padding:12px; border-radius:8px; border:1px solid var(--border); margin-bottom:12px; resize:none;"></textarea>
+<button type="button" class="btn-primary" id="publishReelBtn" style="width:100%;">Publish Reel</button>
+</div>
+</div>
 
-<!-- ═══ FORGOT PASSWORD MODAL ═══ -->
-<div id="forgotModal" class="modal hidden"><div class="modal-card" style="max-width:420px">
-<button type="button" class="modal-close" id="closeForgot"><i class="fa-solid fa-xmark"></i></button>
-<div class="forgot-step active" data-step="1">
-<div class="forgot-icon"><i class="fa-solid fa-key"></i></div>
-<h2 class="forgot-title">Forgot Password?</h2>
-<p class="forgot-sub">Enter your email to receive a reset code</p>
-<div class="form-field"><label>Email</label><div class="field-input-wrap"><i class="fa-solid fa-envelope field-icon"></i><input type="email" id="forgotEmail" placeholder="you@example.com"></div></div>
-<button type="button" class="btn-auth-submit" id="sendResetCodeBtn"><span class="btn-text">Send Reset Code</span><i class="fa-solid fa-arrow-right btn-icon"></i></button>
-<p class="error-msg" id="forgotError1"></p>
+<div id="savedPostsModal" class="modal hidden">
+<div class="modal-card" style="max-width:460px;">
+<button type="button" class="modal-close" id="closeSaved"><i class="fa-solid fa-xmark"></i></button>
+<h2>Saved Posts</h2>
+<div id="savedPostsList" style="max-height:60vh; overflow-y:auto; padding:10px;"></div>
 </div>
-<div class="forgot-step" data-step="2">
-<div class="forgot-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
-<h2 class="forgot-title">Enter Code</h2>
-<p class="forgot-sub">Sent to <strong id="forgotEmailDisplay"></strong></p>
-<div class="form-field"><label>6-digit code</label><div class="field-input-wrap"><i class="fa-solid fa-shield-halved field-icon"></i><input type="text" id="forgotCode" placeholder="000000" maxlength="6" inputmode="numeric"></div></div>
-<button type="button" class="btn-auth-submit" id="verifyCodeBtn"><span class="btn-text">Verify</span><i class="fa-solid fa-arrow-right btn-icon"></i></button>
-<p class="error-msg" id="forgotError2"></p>
-<button type="button" class="forgot-back" id="backToStep1"><i class="fa-solid fa-arrow-left"></i> Change email</button>
 </div>
-<div class="forgot-step" data-step="3">
-<div class="forgot-icon success"><i class="fa-solid fa-lock-open"></i></div>
-<h2 class="forgot-title">Set New Password</h2>
-<div class="form-field"><label>New password</label><div class="field-input-wrap"><i class="fa-solid fa-lock field-icon"></i><input type="password" id="newPassword" placeholder="6+ chars"><button type="button" class="password-toggle" data-target="newPassword"><i class="fa-solid fa-eye"></i></button></div></div>
-<div class="form-field"><label>Confirm</label><div class="field-input-wrap"><i class="fa-solid fa-lock field-icon"></i><input type="password" id="confirmPassword" placeholder="Re-enter"><button type="button" class="password-toggle" data-target="confirmPassword"><i class="fa-solid fa-eye"></i></button></div></div>
-<button type="button" class="btn-auth-submit" id="resetPasswordBtn"><span class="btn-text">Reset Password</span><i class="fa-solid fa-check btn-icon"></i></button>
-<p class="error-msg" id="forgotError3"></p>
-</div>
-<div class="forgot-step" data-step="4">
-<div class="forgot-icon success big"><i class="fa-solid fa-check"></i></div>
-<h2 class="forgot-title">Reset Complete!</h2>
-<p class="forgot-sub">Password changed.</p>
-<button type="button" class="btn-auth-submit" id="backToLoginBtn"><span class="btn-text">Back to Login</span><i class="fa-solid fa-arrow-right btn-icon"></i></button>
-</div>
-</div></div>
 
-<div id="confirmModal" class="modal confirm-modal hidden"><div class="confirm-card">
-<div class="confirm-icon" id="confirmIcon"><i class="fa-solid fa-question"></i></div>
-<h3 id="confirmTitle">Are you sure?</h3>
-<p id="confirmMessage">This cannot be undone.</p>
-<div class="confirm-actions"><button type="button" class="btn-secondary" id="confirmCancel">Cancel</button><button type="button" class="btn-danger" id="confirmOk">Confirm</button></div>
-</div></div>
-
-<div id="mobileSearchOverlay">
-<div class="mobile-search-header">
-<button type="button" class="mobile-search-back" id="mobileSearchBack"><i class="fa-solid fa-arrow-left"></i></button>
-<div class="mobile-search-input-wrap"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="mobileSearchInput" placeholder="Search Nexivos..." autocomplete="off"><button type="button" class="mobile-search-clear" id="mobileSearchClear" style="display:none"><i class="fa-solid fa-xmark"></i></button></div>
+<div id="settingsModal" class="modal hidden">
+<div class="modal-card" style="max-width:400px;">
+<button type="button" class="modal-close" id="closeSettings"><i class="fa-solid fa-xmark"></i></button>
+<h2>Settings</h2>
+<div class="settings-list" style="display:flex; flex-direction:column; gap:10px; margin-top:16px;">
+<div style="display:flex; justify-content:space-between; padding:12px; background:var(--bg); border-radius:8px;">
+<span>Sound Effects</span>
+<input type="checkbox" id="settingsSoundToggle" checked>
 </div>
-<div id="mobileSearchResults" class="mobile-search-results"><div class="search-empty"><div class="empty-icon"><i class="fa-solid fa-magnifying-glass"></i></div><h4>Search Nexivos</h4><p>Find people, posts, hashtags</p></div></div>
+</div>
+</div>
+</div>
+
+<div id="reactionPicker" class="reaction-picker hidden" style="position:fixed; background:rgba(20,20,20,0.95); border-radius:50px; padding:8px 12px; display:flex; gap:6px; z-index:999999; transform:translateX(-50%);">
+<button type="button" data-reaction="like">👍</button><button type="button" data-reaction="love">❤️</button><button type="button" data-reaction="care">🥰</button><button type="button" data-reaction="haha">😂</button><button type="button" data-reaction="wow">😮</button><button type="button" data-reaction="sad">😢</button><button type="button" data-reaction="angry">😡</button>
 </div>
 
 <div id="toastContainer" class="toast-container"></div>
 
-<script src="/script.js?v=100"></script>
+<script src="/script.js?v=20"></script>
+<script src="/enhance.js?v=20"></script>
+<script src="/story.js?v=20"></script>
+<script src="/comment-sheet.js?v=20"></script>
+<script src="/avatar-fix.js?v=20"></script>
+<script src="/profile-enhance.js?v=20"></script>
+<script src="/msg-modals.js?v=20"></script>
+<script src="/messenger-v16.js?v=20"></script>
+<script src="/see-more.js?v=20"></script>
+<script src="/perf.js?v=20"></script>
+<script src="/video-autoplay.js?v=20"></script>
+<script src="/reactions.js?v=20"></script>
+<script src="/friends-master.js?v=20"></script>
+<script src="/reels-master.js?v=20"></script>
+<script src="/cover-upload.js?v=20"></script>
+<script src="/settings-fix.js?v=20"></script>
+<script src="/user-menu-fix.js?v=20"></script>
+<script src="/story-upload-fix.js?v=20"></script>
+<script src="/fix-color-picker.js?v=20"></script>
 </body>
 </html>

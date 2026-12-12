@@ -1,0 +1,37 @@
+/* ═══════════ SEE MORE / TEXT TRUNCATION ═══════════ */
+.nx-smx {
+display: block;
+background: none;
+border: 0;
+padding: 0;
+margin: 4px 14px 10px;
+color: var(--text-secondary);
+font-family: inherit;
+font-size: 14px;
+font-weight: 700;
+cursor: pointer;
+text-align: left;
+}
+.nx-smx:hover { color: var(--primary); text-decoration: underline; }
+
+body .post-text:not(.nx-truncate):not(.nx-expanded) {
+max-height: none;
+overflow: visible;
+-webkit-mask-image: none;
+mask-image: none;
+}
+
+body .post-text.nx-truncate:not(.nx-expanded) {
+max-height: 150px;
+overflow: hidden;
+position: relative;
+-webkit-mask-image: linear-gradient(180deg, #000 50%, rgba(0,0,0,.1) 90%, transparent 100%);
+mask-image: linear-gradient(180deg, #000 50%, rgba(0,0,0,.1) 90%, transparent 100%);
+}
+
+body .post-text.nx-expanded {
+max-height: none;
+overflow: visible;
+-webkit-mask-image: none;
+mask-image: none;
+}
