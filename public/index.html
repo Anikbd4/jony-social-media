@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="theme-color" content="#0d1117"/>
+<title>Anik — Connect. Share. Inspire.</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/style.css?v=20"/>
+<script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+
+<!-- ============ AUTH SCREEN ============ -->
+<div id="authScreen" class="auth-screen">
+  <div class="auth-container"><!-- v13-marker -->
+    <div class="auth-brand">
+      <div class="auth-logo"><span>A</span></div>
+      <h1>Anik</h1>
+      <p class="auth-tagline">Connect. Share. Inspire.</p>
+    </div>
+
+    <div class="auth-card">
+
+      <!-- ===== LOGIN STEP 1 ===== -->
+      <div id="loginStep1">
+        <div class="segmented">
+          <label class="seg active"><input type="radio" name="authtab" id="radioLogin" checked hidden/><span>Sign In</span></label>
+          <label class="seg"><input type="radio" name="authtab" id="radioSignup" hidden/><span>Sign Up</span></label>
+        </div>
+        <form id="loginForm" class="auth-form">
+          <label class="field"><i class="fa-solid fa-envelope"></i><input id="loginId" type="text" placeholder="Email or username" required/></label>
+          <label class="field"><i class="fa-solid fa-lock"></i><input id="loginPass" type="password" placeholder="Password" required/></label>
+          <button type="submit" class="btn-primary"><i class="fa-solid fa-arrow-right-to-bracket"></i><span>Sign In</span></button>
+        </form>
+      </div>
+
+      <!-- ===== LOGIN STEP 2 (OTP) ===== -->
+      <div id="loginStep2" style="display:none">
+        <div class="otp-head">
+          <div class="otp-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>Two-step verification</h3>
+          <p>We sent a 6-digit code to<br/><b id="loginOtpEmail"></b></p>
+        </div>
+        <div class="otp-inputs" id="loginOtpInputs">
+          <input type="text" maxlength="1" inputmode="numeric" autocomplete="one-time-code"/>
+          <input type="text" maxlength="1" inputmode="numeric"/>
+          <input type="text" maxlength="1" inputmode="numeric"/>
+          <input type="text" maxlength="1" inputmode="numeric"/>
+          <input type="text" maxlength="1" inputmode="numeric"/>
+          <input type="text" maxlength="1" inputmode="numeric"/>
+        </div>
+        <button id="loginVerifyBtn" class="btn-primary"><i class="fa-solid fa-check"></i><span>Verify & Sign In</span></button>
+        <div class="otp-foot">
+          <button id="loginResendBtn" class="link-btn" disabled>Resend (<span id="loginResendTimer">30</span>s)</button>
+          <button id="loginBackBtn" class="link-btn">← Back</button>
+        </div>
+        <p id="loginMsg" class="auth-msg"></p>
+      </div>
+
+      <!-- ===== SIGNUP STEP 1 ===== -->
+      <div id="signupStep1" style="display:none">
+        <div class="segmented">
+          <button id="tabLogin2" class="seg" onclick="switchTab('login');return false;">Sign In</button>
+          <button id="tabRegister2" class="seg active" onclick="switchTab('signup');return false;">Sign Up</button>
+        </div>
+        <form id="registerForm" class="auth-form">
+          <label class="field"><i class="fa-solid fa-user"></i><input id="regName" type="text" placeholder="Full name" required/></label>
+          <label class="field"><i class="fa-solid fa-at"></i><input id="regUser" type="text" placeholder="Username" required/></label>
+          <label class="field"><i class="fa-solid fa-envelope"></i><input id="regEmail" type="email" placeholder="Email" required/></label>
+          <label class="field"><i class="fa-solid fa-lock"></i><input id="regPass" type="password" placeholder="Password (6+)" required/></label>
+          <button type="submit" class="btn-primary"><i class="fa-solid fa-paper-plane"></i><span>Send Verification Code</span></button>
+        </form>
+      </div>
+
+      <!-- ===== SIGNUP STEP 2 (OTP) ===== -->
+      <div id="signupStep2" style="display:none">
+        <div class="otp-head">
+          <div class="otp-icon"><i class="fa-solid fa-envelope-circle-check"></i></div>
+          <h3>Verify your email</h3>
+          <p>We sent a 6-digit code to<br/><b id="signupOtpEmail"></b></p>
+        </div>
+        <div class="otp-inputs" id="signupOtpInputs">
+          <input type="text" maxlength="1" inputmode="numeric" autocomplete="one-time-code"/>
+          <input type="text" maxlength="1" inputmode="numeric"/>
+          <input type="text" maxlength="1" inputmode="numeric"/>
+          <input type="text" maxlength="1" inputmode="numeric"/>
+          <input type="text" maxlength="1" inputmode="numeric"/>
+          <input type="text" maxlength="1" inputmode="numeric"/>
+        </div>
+        <button id="signupVerifyBtn" class="btn-primary"><i class="fa-solid fa-user-plus"></i><span>Verify & Create Account</span></button>
+        <div class="otp-foot">
+          <button id="signupResendBtn" class="link-btn" disabled>Resend (<span id="signupResendTimer">30</span>s)</button>
+          <button id="signupBackBtn" class="link-btn">← Back</button>
+        </div>
+        <p id="signupMsg" class="auth-msg"></p>
+      </div>
+
+      <p id="authMsg" class="auth-msg"></p>
+    </div>
+
+    <div class="auth-credit">
+      <span class="credit-badge"><i class="fa-solid fa-code"></i> Built with love</span>
+      <p>Made by <b>Mahedi Hasan Anik</b></p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MAIN APP ============ -->
+<div id="app" class="hidden">
+  <header class="topnav" id="topnav">
+    <div class="topnav-inner">
+      <div class="nav-left">
+        <button id="backBtn" class="nav-icon-btn hidden"><i class="fa-solid fa-chevron-left"></i></button>
+        <a href="#/" class="brand">
+          <div class="brand-mark"><span>A</span></div>
+          <div class="brand-text"><span class="brand-name">Anik</span><span class="brand-tag">social</span></div>
+        </a>
+      </div>
+      <div class="nav-center">
+        <div class="nav-search">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input id="globalSearch" placeholder="Search Anik..." autocomplete="off"/>
+          <kbd class="search-kbd">/</kbd>
+          <div id="searchResults" class="search-pop hidden"></div>
+        </div>
+      </div>
+      <div class="nav-right">
+        <button class="nav-icon-btn nav-create" id="navCreateBtn" title="Create"><i class="fa-solid fa-plus"></i></button>
+        <button class="nav-icon-btn" id="notifBtn" title="Notifications"><i class="fa-regular fa-bell"></i><span id="notifBadge" class="nav-badge hidden">0</span></button>
+        <button class="nav-icon-btn" id="themeBtn" title="Theme"><i class="fa-regular fa-moon"></i></button>
+        <button id="meChip" class="avatar-btn" title="Profile"></button>
+      </div>
+      <div id="userMenu" class="user-menu hidden">
+        <div class="menu-header">
+          <div class="menu-header-name" id="menuName"></div>
+          <div class="menu-header-handle" id="menuHandle"></div>
+        </div>
+        <div class="menu-sep"></div>
+        <a href="#/profile"><i class="fa-solid fa-user"></i> My Profile</a>
+        <a href="#/saved"><i class="fa-regular fa-bookmark"></i> Saved Posts</a>
+        <a href="#/settings"><i class="fa-solid fa-gear"></i> Settings</a>
+        <div class="menu-sep"></div>
+        <a href="#" onclick="logout();return false;" class="danger"><i class="fa-solid fa-right-from-bracket"></i> Log Out</a>
+      </div>
+      <div id="notifPanel" class="notif-panel hidden">
+        <div class="notif-head"><b>Notifications</b><button id="closeNotif"><i class="fa-solid fa-xmark"></i></button></div>
+        <div id="notifList" class="notif-list"></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainArea" class="main-area"></main>
+
+  <nav class="bottomnav" id="bottomnav">
+    <a href="#/" class="bn" data-nav="home"><i class="fa-solid fa-house"></i><span>Home</span></a>
+    <a href="#/explore" class="bn" data-nav="explore"><i class="fa-regular fa-compass"></i><span>Explore</span></a>
+    <a href="#/create" class="bn bn-create" data-nav="create"><i class="fa-solid fa-plus"></i></a>
+    <a href="#/friends" class="bn" data-nav="friends"><i class="fa-solid fa-user-group"></i><span>Friends</span></a>
+    <a href="#/chat" class="bn" data-nav="chat"><i class="fa-regular fa-comment"></i><span>Chat</span><span id="chatBadge" class="nav-badge hidden">0</span></a>
+    <a href="#/profile" class="bn" data-nav="profile"><i class="fa-regular fa-user"></i><span>Profile</span></a>
+  </nav>
+</div>
+
+<!-- Hidden file input for story -->
+<input type="file" id="storyFileInput" accept="image/*,video/*" style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0;"/>
+
+<!-- Call overlay -->
+<div id="callOverlay" class="call-overlay hidden">
+  <video id="remoteVideo" class="remote-video" autoplay playsinline></video>
+  <video id="localVideo" class="local-video hidden" autoplay playsinline muted></video>
+  <div id="audioView" class="audio-view"><div class="call-av-wrap"><div id="callAvatar" class="call-avatar"></div><div class="pulse"></div><div class="pulse d1"></div><div class="pulse d2"></div></div></div>
+  <div class="call-info"><div id="callName" class="call-name">User</div><div id="callStatus" class="call-status">Calling...</div></div>
+  <div class="call-controls">
+    <button id="toggleMic" class="ctrl"><i class="fa-solid fa-microphone"></i></button>
+    <button id="endCallBtn" class="ctrl end"><i class="fa-solid fa-phone-slash"></i></button>
+    <button id="toggleCam" class="ctrl"><i class="fa-solid fa-video"></i></button>
+    <button id="switchCam" class="ctrl"><i class="fa-solid fa-camera-rotate"></i></button>
+  </div>
+</div>
+
+<!-- Incoming call -->
+<div id="incomingCall" class="incoming hidden">
+  <div class="incoming-card">
+    <div id="incomingAvatar" class="inc-av"></div>
+    <h3 id="incomingName">User</h3>
+    <p id="incomingType">Incoming call</p>
+    <div class="inc-actions">
+      <button id="rejectCall" class="in-btn reject"><i class="fa-solid fa-phone-slash"></i></button>
+      <button id="acceptCall" class="in-btn accept"><i class="fa-solid fa-phone"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- Story viewer -->
+<div id="storyViewer" class="story-viewer hidden">
+  <div class="story-progress"><div id="storyProgressFill"></div></div>
+  <div class="story-head">
+    <div id="storyAvatar"></div>
+    <div class="story-meta"><div id="storyName"></div><div id="storyTime"></div></div>
+    <button id="closeStory" class="story-close"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div id="storyMedia" class="story-media"></div>
+  <div id="storyCaption" class="story-caption"></div>
+  <button id="prevStory" class="story-nav left"><i class="fa-solid fa-chevron-left"></i></button>
+  <button id="nextStory" class="story-nav right"><i class="fa-solid fa-chevron-right"></i></button>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/js/app.js?v=20"></script>
+<script>
+function switchTab(name) {
+  var login = document.getElementById('loginStep1');
+  var signup = document.getElementById('signupStep1');
+  var login2 = document.getElementById('loginStep2');
+  var signup2 = document.getElementById('signupStep2');
+  var t1 = document.getElementById('tabLogin');
+  var t2 = document.getElementById('tabRegister');
+  var t3 = document.getElementById('tabLogin2');
+  var t4 = document.getElementById('tabRegister2');
+
+  if (name === 'login') {
+    if (login) login.classList.remove('hidden');
+    if (signup) signup.classList.add('hidden');
+    if (login2) login2.classList.add('hidden');
+    if (signup2) signup2.classList.add('hidden');
+    if (t1) t1.classList.add('active');
+    if (t2) t2.classList.remove('active');
+    if (t3) t3.classList.add('active');
+    if (t4) t4.classList.remove('active');
+  } else {
+    if (login) login.classList.add('hidden');
+    if (signup) signup.classList.remove('hidden');
+    if (login2) login2.classList.add('hidden');
+    if (signup2) signup2.classList.add('hidden');
+    if (t1) t1.classList.remove('active');
+    if (t2) t2.classList.add('active');
+    if (t3) t3.classList.remove('active');
+    if (t4) t4.classList.add('active');
+  }
+  var m = document.getElementById('authMsg');
+  if (m) m.textContent = '';
+  console.log('[Tabs] Switched to:', name);
+}
+window.switchTab = switchTab;
+console.log('[Tabs] switchTab function ready');
+</script>
+<script>
+/* RADIO TABS SCRIPT */
+(function(){
+  function setTab(name) {
+    var l = document.getElementById('loginStep1');
+    var s = document.getElementById('signupStep1');
+    var l2 = document.getElementById('loginStep2');
+    var s2 = document.getElementById('signupStep2');
+    var t1 = document.getElementById('tabLogin');
+    var t2 = document.getElementById('tabRegister');
+    var t3 = document.getElementById('tabLogin2');
+    var t4 = document.getElementById('tabRegister2');
+    if (name === 'signup') {
+      if (l) l.style.display = 'none';
+      if (s) s.style.display = 'block';
+      if (l2) l2.style.display = 'none';
+      if (s2) s2.style.display = 'none';
+      if (t1) t1.classList.remove('active');
+      if (t2) t2.classList.add('active');
+      if (t3) t3.classList.remove('active');
+      if (t4) t4.classList.add('active');
+    } else {
+      if (l) l.style.display = 'block';
+      if (s) s.style.display = 'none';
+      if (l2) l2.style.display = 'none';
+      if (s2) s2.style.display = 'none';
+      if (t1) t1.classList.add('active');
+      if (t2) t2.classList.remove('active');
+    }
+    var m = document.getElementById('authMsg');
+    if (m) m.textContent = '';
+    console.log('[RadioTabs] Switched:', name);
+  }
+  document.addEventListener('change', function(e) {
+    if (e.target.name === 'authtab') {
+      if (e.target.id === 'radioSignup') setTab('signup');
+      else setTab('login');
+    }
+  });
+  document.addEventListener('click', function(e) {
+    var seg = e.target.closest('.seg');
+    if (!seg) return;
+    var txt = seg.textContent.trim();
+    if (txt === 'Sign Up') setTab('signup');
+    else if (txt === 'Sign In') setTab('login');
+  });
+  window.setTab = setTab;
+  window.switchTab = setTab;  /* alias for old onclick handlers */
+  console.log('[RadioTabs] Ready');
+})();
+</script>
+<script>
+/* AUTH V4 FINAL BIND — runs after all other scripts */
+(function() {
+  function byId(id) { return document.getElementById(id); }
+  function show(id) { var e = byId(id); if (e) e.style.display = 'block'; }
+  function hide(id) { var e = byId(id); if (e) e.style.display = 'none'; }
+  function setMsg(text, color) {
+    var m = byId('authMsg');
+    if (m) { m.textContent = text || ''; m.style.color = color || 'var(--red)'; }
+  }
+
+  async function post(path, body) {
+    console.log('[Auth v4] POST', path, body);
+    var res = await fetch('/api' + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    var data = await res.json().catch(function() { return { error: 'HTTP ' + res.status }; });
+    console.log('[Auth v4] Response', res.status, data);
+    if (!res.ok) throw new Error(data.error || 'HTTP ' + res.status);
+    return data;
+  }
+
+  // ===== SIGNUP =====
+  async function onSignup(e) {
+    e.preventDefault();
+    setMsg('Sending verification code...', 'var(--text-3)');
+    var body = {
+      name: byId('regName') ? byId('regName').value.trim() : '',
+      username: byId('regUser') ? byId('regUser').value.trim() : '',
+      email: byId('regEmail') ? byId('regEmail').value.trim() : '',
+      password: byId('regPass') ? byId('regPass').value : ''
+    };
+    try {
+      var data = await post('/auth/signup/start', body);
+      window.__pendingSignupEmail = data.email;
+      byId('signupOtpEmail').textContent = data.email;
+      hide('signupStep1');
+      show('signupStep2');
+      setMsg('');
+      // Setup OTP inputs
+      var box = byId('signupOtpInputs');
+      var inputs = box.querySelectorAll('input');
+      inputs.forEach(function(inp, i) {
+        inp.value = '';
+        inp.oninput = function() {
+          if (inp.value && i < inputs.length - 1) inputs[i + 1].focus();
+          var code = Array.from(inputs).map(function(x) { return x.value; }).join('');
+          if (code.length === 6) verifySignup();
+        };
+      });
+      inputs[0].focus();
+      if (data.dev) {
+        var sm = byId('signupMsg');
+        if (sm) { sm.textContent = '⚠️ Check Termux terminal for OTP code'; sm.style.color = 'var(--orange)'; }
+      }
+    } catch (err) {
+      setMsg(err.message);
+    }
+  }
+
+  async function verifySignup() {
+    var box = byId('signupOtpInputs');
+    var code = Array.from(box.querySelectorAll('input')).map(function(x) { return x.value; }).join('');
+    if (code.length !== 6) return;
+    var sm = byId('signupMsg');
+    if (sm) { sm.textContent = 'Verifying...'; sm.style.color = 'var(--text-3)'; }
+    try {
+      var data = await post('/auth/signup/verify', { email: window.__pendingSignupEmail, code: code });
+      localStorage.setItem('anik_token', data.token);
+      location.reload();
+    } catch (err) {
+      if (sm) { sm.textContent = err.message; sm.style.color = 'var(--red)'; }
+      box.querySelectorAll('input').forEach(function(x) { x.value = ''; });
+      box.querySelector('input').focus();
+    }
+  }
+
+  // ===== LOGIN =====
+  async function onLogin(e) {
+    e.preventDefault();
+    setMsg('Checking...', 'var(--text-3)');
+    var body = {
+      email: byId('loginId') ? byId('loginId').value.trim() : '',
+      password: byId('loginPass') ? byId('loginPass').value : ''
+    };
+    try {
+      var data = await post('/auth/login', body);
+      if (data.needsOTP) {
+        window.__pendingLoginEmail = data.email;
+        byId('loginOtpEmail').textContent = data.email;
+        hide('loginStep1');
+        show('loginStep2');
+        setMsg('');
+        var box = byId('loginOtpInputs');
+        var inputs = box.querySelectorAll('input');
+        inputs.forEach(function(inp, i) {
+          inp.value = '';
+          inp.oninput = function() {
+            if (inp.value && i < inputs.length - 1) inputs[i + 1].focus();
+            var code = Array.from(inputs).map(function(x) { return x.value; }).join('');
+            if (code.length === 6) verifyLogin();
+          };
+        });
+        inputs[0].focus();
+        if (data.dev) {
+          var lm = byId('loginMsg');
+          if (lm) { lm.textContent = '⚠️ Check Termux terminal for OTP code'; lm.style.color = 'var(--orange)'; }
+        }
+      }
+    } catch (err) {
+      setMsg(err.message);
+    }
+  }
+
+  async function verifyLogin() {
+    var box = byId('loginOtpInputs');
+    var code = Array.from(box.querySelectorAll('input')).map(function(x) { return x.value; }).join('');
+    if (code.length !== 6) return;
+    var lm = byId('loginMsg');
+    if (lm) { lm.textContent = 'Verifying...'; lm.style.color = 'var(--text-3)'; }
+    try {
+      var data = await post('/auth/login/verify', { email: window.__pendingLoginEmail, code: code });
+      localStorage.setItem('anik_token', data.token);
+      location.reload();
+    } catch (err) {
+      if (lm) { lm.textContent = err.message; lm.style.color = 'var(--red)'; }
+      box.querySelectorAll('input').forEach(function(x) { x.value = ''; });
+      box.querySelector('input').focus();
+    }
+  }
+
+  // Rebind forms every 300ms to override any old handlers
+  setInterval(function() {
+    var rf = byId('registerForm');
+    if (rf && rf.dataset.v4 !== '1') {
+      rf.dataset.v4 = '1';
+      rf.onsubmit = onSignup;
+      console.log('[Auth v4] registerForm bound');
+    }
+    var lf = byId('loginForm');
+    if (lf && lf.dataset.v4 !== '1') {
+      lf.dataset.v4 = '1';
+      lf.onsubmit = onLogin;
+      console.log('[Auth v4] loginForm bound');
+    }
+    var svb = byId('signupVerifyBtn');
+    if (svb && svb.dataset.v4 !== '1') {
+      svb.dataset.v4 = '1';
+      svb.onclick = function(e) { e.preventDefault(); verifySignup(); };
+    }
+    var lvb = byId('loginVerifyBtn');
+    if (lvb && lvb.dataset.v4 !== '1') {
+      lvb.dataset.v4 = '1';
+      lvb.onclick = function(e) { e.preventDefault(); verifyLogin(); };
+    }
+  }, 300);
+
+  window.__verifySignup = verifySignup;
+  window.__verifyLogin = verifyLogin;
+  console.log('[Auth v4] Installed');
+})();
+</script>
+</body>
+</html>

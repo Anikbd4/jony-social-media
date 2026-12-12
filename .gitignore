@@ -1,0 +1,16 @@
+node_modules/
+package-lock.json
+.env
+.env.local
+.env.*.local
+uploads/*
+!uploads/.gitkeep
+*.log
+npm-debug.log*
+server.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.backup
+*.bak
