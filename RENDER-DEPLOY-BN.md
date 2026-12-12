@@ -1,27 +1,26 @@
-# Render Free Deploy — Anik Social
+# Anik Social — Render Free Deploy (LowDB)
 
-## কী লাগবে
-1. GitHub account (Render-এর free web service deploy করতে Git repository connect করতে হবে)।
-2. MongoDB Atlas-এর free database এবং connection string।
-3. OTP email পাঠাতে চাইলে Gmail App Password। না দিলে OTP server log-এ development fallback হিসেবে দেখা যাবে—production-এ এটি নিরাপদ/ব্যবহারযোগ্য পদ্ধতি নয়।
+## Render settings
+- Runtime: Node
+- Branch: main
+- Root Directory: blank
+- Build Command: `npm install`
+- Start Command: `npm start`
+- Plan: Free
+- Health check: `/api/health`
 
-## Deploy
-1. ZIP extract করে `Anik-social-media--main` ফোল্ডারের সব ফাইল একটি নতুন GitHub repository-তে upload করুন।
-2. Render-এ লগইন করে **New → Blueprint** নির্বাচন করে repository connect করুন।
-3. Render `render.yaml` পড়ে service তৈরি করবে। `MONGO_URI`, `EMAIL_USER`, `EMAIL_PASS`, `EMAIL_FROM`-এর মান Render Dashboard → Environment-এ দিন।
-4. `MONGO_URI`-তে Atlas connection string দিন; database user/password এবং Network Access ঠিকভাবে configure করুন।
-5. Deploy শেষ হলে `https://আপনার-service.onrender.com/api/health` খুলুন। `{"ok":true,"app":"Anik"}` এলে server চালু।
+## Required environment variable
+- `JWT_SECRET`: set a long random secret (Render Blueprint can generate one).
 
-## গুরুত্বপূর্ণ সীমাবদ্ধতা
-- Render Free service idle থাকলে sleep করতে পারে; প্রথম request-এ চালু হতে সময় লাগতে পারে।
-- Render-এর free web service filesystem স্থায়ী নয়। এই project-এর `uploads/` ফোল্ডারে রাখা ছবি/ভিডিও/ফাইল redeploy/restart-এ হারিয়ে যেতে পারে। স্থায়ী upload-এর জন্য Cloudinary বা অন্য object storage যুক্ত করতে হবে।
-- MongoDB Atlas-এ database রাখুন; Render local filesystem-এ database রাখবেন না।
-- Free plan-এ সবসময় online থাকার নিশ্চয়তা নেই।
-- এই ZIP-এর বর্তমান কোডে `uploads/` local folder ব্যবহার হয়; তাই deploy হওয়া মানেই user-uploaded media স্থায়ীভাবে সংরক্ষিত হবে না।
+## Optional email variables (needed for real email OTP)
+- `EMAIL_USER`: Gmail address
+- `EMAIL_PASS`: Gmail App Password (not the normal Gmail password)
+- `EMAIL_FROM`: sender address, usually the same Gmail address
 
-## Environment variables
-- `MONGO_URI` — MongoDB Atlas connection string (required)
-- `JWT_SECRET` — দীর্ঘ random secret (Blueprint generate করার চেষ্টা করবে)
-- `EMAIL_USER` — Gmail address (optional)
-- `EMAIL_PASS` — Gmail App Password (optional)
-- `EMAIL_FROM` — sender address (optional)
+If email is not configured, OTP is printed in Render logs in development fallback mode. This is not suitable for a public production launch because users cannot reliably retrieve it.
+
+## Database and Free plan limitations
+- This version uses LowDB JSON storage at `data/db.json`; MongoDB is no longer required.
+- Render Free services do not provide persistent local disk. Data stored in `data/db.json` and uploaded files in `uploads/` can be lost when the service restarts, redeploys, or its instance is replaced. Do not use this for important real user accounts or public launch without persistent storage and backups.
+- Free services can sleep when idle. Sleep does not itself delete data, but a later restart/redeploy can expose the ephemeral-disk limitation.
+- This is a lightweight single-instance database, not a multi-instance production database. Do not scale the service to multiple instances with LowDB.

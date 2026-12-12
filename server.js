@@ -1,6 +1,5 @@
 require('dotenv').config();
 const express = require('express');
-const mongoose = require('mongoose');
 const cors = require('cors');
 const http = require('http');
 const path = require('path');
@@ -70,13 +69,14 @@ setInterval(async () => {
 }, 10 * 60 * 1000);
 
 const PORT = process.env.PORT || 3000;
-if (!process.env.MONGO_URI) {
-  console.error('Startup failed: MONGO_URI environment variable is required.');
-  process.exit(1);
-}
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => {
-    console.log('MongoDB Connected');
-    server.listen(PORT, '0.0.0.0', () => console.log('Anik running -> http://localhost:' + PORT));
-  })
-  .catch(err => console.error('DB Error:', err.message));
+(async () => {
+  try {
+    if (!process.env.JWT_SECRET) throw new Error('JWT_SECRET environment variable is required');
+    await require('./lib/lowdb').init();
+    console.log('LowDB initialized');
+    server.listen(PORT, '0.0.0.0', () => console.log('Anik running on port ' + PORT));
+  } catch (err) {
+    console.error('Startup failed:', err.message);
+    process.exit(1);
+  }
+})();
